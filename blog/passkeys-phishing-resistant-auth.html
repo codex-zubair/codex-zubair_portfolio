@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passkeys and Phishing-Resistant Authentication — Zubair Alam</title>
+  <meta name="description" content="Why passkeys change the phishing equation, where they still need fallback design, and how to roll them out without locking users out." />
+  <meta name="keywords" content="Authentication, Passkeys, WebAuthn, Security, AI Security, Cybersecurity, Cybersecurity" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Passkeys and Phishing-Resistant Authentication — Zubair Alam" />
+  <meta property="og:description" content="Why passkeys change the phishing equation, where they still need fallback design, and how to roll them out without locking users out." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/passkeys-phishing-resistant-auth.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Passkeys and Phishing-Resistant Authentication — Zubair Alam" />
+  <meta name="twitter:description" content="Why passkeys change the phishing equation, where they still need fallback design, and how to roll them out without locking users out." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/passkeys-phishing-resistant-auth.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Passkeys and Phishing-Resistant Authentication",
+    "description": "Why passkeys change the phishing equation, where they still need fallback design, and how to roll them out without locking users out.",
+    "datePublished": "2026-10-30",
+    "dateModified": "2026-10-30",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/passkeys-phishing-resistant-auth.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Authentication, Passkeys, WebAuthn, Security",
+    "articleSection": "Cybersecurity"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Passkeys and Phishing-Resistant Authentication</nav>
+      <div class="article-head">
+        <span class="kicker">Cybersecurity</span>
+        <h1>Passkeys and Phishing-Resistant Authentication</h1>
+        <p class="article-meta"><span>2026-10-30</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Passwords are shared secrets. They can be phished, reused, stuffed and leaked. Passkeys replace the shared secret with a public-key credential bound to the website's origin, which removes a large class of phishing attacks. They are not magic, but they are a meaningful improvement.</p>
+<h2 id="what-a-passkey-actually-is">What a passkey actually is</h2>
+<p>A passkey is a WebAuthn credential. The private key stays on the user's device or in their platform keychain; the server stores a public key. Authentication signs a challenge, and the browser enforces the origin. A phishing site on a different domain cannot get a valid signature for your origin.</p>
+<p>That origin binding is the key property. A user can still be tricked into visiting a fake site, but the fake site cannot produce a credential that your server accepts.</p>
+<h2 id="where-passkeys-help-most">Where passkeys help most</h2>
+<ul><li>Replacing passwords for account login.</li><li>Adding a strong second factor for sensitive actions.</li><li>Reducing OTP fatigue and SMS costs.</li><li>Protecting admin and high-value accounts.</li></ul>
+<p>For consumer apps, passkeys can also reduce friction: biometric unlock is often faster than typing a password.</p>
+<h2 id="where-they-are-not-enough">Where they are not enough</h2>
+<p>Passkeys do not solve everything:</p>
+<ul><li>Account recovery is still a risk. If recovery falls back to email or SMS, attackers will target recovery.</li><li>Shared devices and platform lock-in need a plan.</li><li>Users expect a fallback; a hard cutover will lock people out.</li><li>Session management still matters. A stolen session cookie bypasses login.</li><li>Server-side authorization is still required.</li></ul>
+<h2 id="rollout-approach">Rollout approach</h2>
+<p>I prefer a gradual rollout:</p>
+<ol><li>Add passkeys as an optional second factor first.</li><li>Measure success and support burden.</li><li>Offer passkey login alongside passwords.</li><li>Encourage passkeys for high-risk accounts.</li><li>Keep a carefully designed recovery path.</li><li>Only remove passwords when the data supports it.</li></ol>
+<p>Always provide clear recovery codes and a way to add a second device. Test on Android, iOS, Windows Hello and hardware security keys.</p>
+<h2 id="recovery-design">Recovery design</h2>
+<p>Recovery is the weakest link. Avoid making it easier than login. Use multiple recovery options, notify the user on recovery changes, add delays for sensitive changes, and require a strong factor for account reset. Do not let a single email compromise take over a passkey-protected account.</p>
+<h2 id="implementation-checklist">Implementation checklist</h2>
+<ul><li>Use a well-maintained WebAuthn library; do not implement attestation parsing from scratch.</li><li>Store credential ID, public key, sign count and transports.</li><li>Validate the challenge, origin and RP ID on the server.</li><li>Bind credentials to the correct user and allow multiple credentials per account.</li><li>Provide recovery codes and device management.</li><li>Log authentication events and alert on suspicious changes.</li><li>Test cross-platform and cross-browser behavior.</li><li>Keep sessions short and rotate them after privilege changes.</li></ul>
+<p>Passkeys are a strong default for new products. The work is in the recovery and rollout details, not the cryptography.</p>
+          </div>
+          <ul class="article-tags"><li>Authentication</li><li>Passkeys</li><li>WebAuthn</li><li>Security</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-in-production-ai-apps.html"><span>Cybersecurity</span><strong>Prompt Injection in Production AI Apps</strong></a><a class="related-card" href="api-security-hmac-webhooks.html"><span>Cybersecurity</span><strong>API Security for AI Products</strong></a><a class="related-card" href="secrets-management-solo-developers.html"><span>Cybersecurity</span><strong>Secrets Management for Solo Developers</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#what-a-passkey-actually-is">What a passkey actually is</a></li><li><a href="#where-passkeys-help-most">Where passkeys help most</a></li><li><a href="#where-they-are-not-enough">Where they are not enough</a></li><li><a href="#rollout-approach">Rollout approach</a></li><li><a href="#recovery-design">Recovery design</a></li><li><a href="#implementation-checklist">Implementation checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

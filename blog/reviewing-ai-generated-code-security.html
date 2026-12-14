@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviewing AI-Generated Code for Security — Zubair Alam</title>
+  <meta name="description" content="AI can write a lot of code quickly. A review process for the security bugs it tends to introduce — and the ones it tends to miss." />
+  <meta name="keywords" content="AI, Secure Code Review, App Security, Engineering, AI Security, Cybersecurity, AI Security" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Reviewing AI-Generated Code for Security — Zubair Alam" />
+  <meta property="og:description" content="AI can write a lot of code quickly. A review process for the security bugs it tends to introduce — and the ones it tends to miss." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/reviewing-ai-generated-code-security.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reviewing AI-Generated Code for Security — Zubair Alam" />
+  <meta name="twitter:description" content="AI can write a lot of code quickly. A review process for the security bugs it tends to introduce — and the ones it tends to miss." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/reviewing-ai-generated-code-security.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Reviewing AI-Generated Code for Security",
+    "description": "AI can write a lot of code quickly. A review process for the security bugs it tends to introduce \u2014 and the ones it tends to miss.",
+    "datePublished": "2026-08-27",
+    "dateModified": "2026-08-27",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/reviewing-ai-generated-code-security.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "AI, Secure Code Review, App Security, Engineering",
+    "articleSection": "AI Security"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Reviewing AI-Generated Code for Security</nav>
+      <div class="article-head">
+        <span class="kicker">AI Security</span>
+        <h1>Reviewing AI-Generated Code for Security</h1>
+        <p class="article-meta"><span>2026-08-27</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>AI coding assistants are useful. They are also confident, fast and sometimes wrong in ways that look correct. A security review of AI-generated code is not optional; it is part of using the tool responsibly.</p>
+<h2 id="where-ai-generated-code-tends-to-fail">Where AI-generated code tends to fail</h2>
+<ul><li><strong>Input validation</strong> — missing bounds, type checks and canonicalization.</li><li><strong>Authorization</strong> — checking “logged in” but not “allowed to access this object.”</li><li><strong>Error handling</strong> — leaking stack traces, secrets or internal details.</li><li><strong>Crypto</strong> — inventing schemes, using ECB, static IVs or weak randomness.</li><li><strong>SQL</strong> — string concatenation instead of parameterized queries.</li><li><strong>File handling</strong> — path traversal, unsafe uploads, missing size limits.</li><li><strong>SSRF</strong> — fetching user-supplied URLs without allowlists.</li><li><strong>Secrets</strong> — hard-coded keys or tokens in examples.</li><li><strong>Dependencies</strong> — hallucinated packages or outdated versions.</li><li><strong>Logging</strong> — printing tokens, passwords or PII.</li></ul>
+<h2 id="a-review-checklist">A review checklist</h2>
+<p>For every AI-assisted change, I check:</p>
+<ol><li><strong>Trust boundaries.</strong> Where does untrusted data enter, and is it validated?</li><li><strong>Authorization.</strong> Is every object access checked against the current user and tenant?</li><li><strong>Queries.</strong> Are all database queries parameterized?</li><li><strong>Crypto.</strong> Are we using vetted primitives and platform key storage?</li><li><strong>Secrets.</strong> Are any keys, tokens or credentials in the code or logs?</li><li><strong>Network.</strong> Are outbound requests allowlisted and is SSRF blocked?</li><li><strong>Files.</strong> Are uploads validated, size-limited and stored safely?</li><li><strong>Errors.</strong> Do responses leak internals?</li><li><strong>Dependencies.</strong> Do the packages exist and are they maintained?</li><li><strong>Tests.</strong> Is there a test for the security-relevant behavior?</li></ol>
+<h2 id="prompting-for-safer-code">Prompting for safer code</h2>
+<p>Ask for the security properties explicitly:</p>
+<ul><li>“Parameterize all SQL; do not concatenate strings.”</li><li>“Check object-level authorization on every endpoint.”</li><li>“Use the platform's secure storage for tokens.”</li><li>“Validate and allowlist outbound URLs.”</li><li>“Do not log secrets or PII.”</li><li>“Return generic error messages to clients.”</li></ul>
+<p>Then verify. The model may still miss edge cases.</p>
+<h2 id="review-the-diff-not-the-summary">Review the diff, not the summary</h2>
+<p>AI-generated code often comes with a confident summary. Read the diff. Check imports, error paths and edge cases. Run the tests. Add tests for the abuse case you care about. A passing happy-path test does not prove security.</p>
+<h2 id="dependencies">Dependencies</h2>
+<p>AI tools sometimes suggest packages that do not exist or are typosquats. Verify package names, maintainers and download counts. Pin versions. Use a dependency scanner. Do not install a package just because an assistant suggested it.</p>
+<h2 id="checklist">Checklist</h2>
+<ul><li>Input validation at every trust boundary.</li><li>Object-level authorization.</li><li>Parameterized queries.</li><li>Vetted crypto and secure storage.</li><li>No secrets in code or logs.</li><li>SSRF and file-upload controls.</li><li>Generic error messages.</li><li>Verified, pinned dependencies.</li><li>Security tests for abuse cases.</li><li>Human review of the diff.</li></ul>
+          </div>
+          <ul class="article-tags"><li>AI</li><li>Secure Code Review</li><li>App Security</li><li>Engineering</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="securing-rag-pipelines.html"><span>AI Security</span><strong>Securing RAG Pipelines</strong></a><a class="related-card" href="threat-modeling-ai-agents-tool-access.html"><span>AI Security</span><strong>Threat Modeling AI Agents with Tool Access</strong></a><a class="related-card" href="prompt-injection-in-production-ai-apps.html"><span>Cybersecurity</span><strong>Prompt Injection in Production AI Apps</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#where-ai-generated-code-tends-to-fail">Where AI-generated code tends to fail</a></li><li><a href="#a-review-checklist">A review checklist</a></li><li><a href="#prompting-for-safer-code">Prompting for safer code</a></li><li><a href="#review-the-diff-not-the-summary">Review the diff, not the summary</a></li><li><a href="#dependencies">Dependencies</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

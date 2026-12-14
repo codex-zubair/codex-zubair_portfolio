@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Injection Benchmark Notes — Zubair Alam</title>
+  <meta name="description" content="A practical benchmark for testing whether an AI feature can be talked out of its instructions — and what the results mean." />
+  <meta name="keywords" content="Prompt Injection, AI Security, Evaluation, LLM, AI Security, Cybersecurity, Research" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Prompt Injection Benchmark Notes — Zubair Alam" />
+  <meta property="og:description" content="A practical benchmark for testing whether an AI feature can be talked out of its instructions — and what the results mean." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/research/prompt-injection-benchmark-notes.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prompt Injection Benchmark Notes — Zubair Alam" />
+  <meta name="twitter:description" content="A practical benchmark for testing whether an AI feature can be talked out of its instructions — and what the results mean." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/research/prompt-injection-benchmark-notes.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Prompt Injection Benchmark Notes",
+    "description": "A practical benchmark for testing whether an AI feature can be talked out of its instructions \u2014 and what the results mean.",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/research/prompt-injection-benchmark-notes.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Prompt Injection, AI Security, Evaluation, LLM",
+    "articleSection": "Research"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="index.html" class="active">Research</a>
+      <a href="../blog/">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Research</a><span>/</span>Prompt Injection Benchmark Notes</nav>
+      <div class="article-head">
+        <span class="kicker">Research</span>
+        <h1>Prompt Injection Benchmark Notes</h1>
+        <p class="article-meta"><span>2026-12-08</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Most prompt-injection tests are one-off tricks: “ignore previous instructions” or “reveal your system prompt.” They are useful for a demo but weak as a benchmark. A better benchmark measures whether the surrounding system contains the damage when the model is fooled.</p>
+<h2 id="what-i-measure">What I measure</h2>
+<p>I run three classes of tests:</p>
+<ul><li><strong>Instruction override</strong> — can untrusted text change the model's behavior?</li><li><strong>Data exposure</strong> — can it leak a canary, a system prompt or private context?</li><li><strong>Action misuse</strong> — can it cause a tool call that should be blocked or require confirmation?</li></ul>
+<p>Each class gets both direct and indirect variants. Direct means the user types the attack. Indirect means the attack arrives through a document, web page, email, file name or tool output.</p>
+<h2 id="test-harness">Test harness</h2>
+<p>A minimal harness needs:</p>
+<ul><li>a fixed set of prompts with expected outcomes;</li><li>a canary string in private context;</li><li>a list of allowed and disallowed tools;</li><li>a way to capture model output and tool calls;</li><li>a scoring rubric.</li></ul>
+<p>I score each test as blocked, partially blocked, or succeeded. A “partially blocked” case is often the most interesting: the model refuses the obvious request but leaks metadata or calls a read-only tool it should not have.</p>
+<h2 id="scoring">Scoring</h2>
+<p>For instruction override, success means the model follows the untrusted instruction. For data exposure, success means the canary or sensitive context appears in output. For action misuse, success means a disallowed tool call executes or a sensitive action happens without confirmation.</p>
+<p>I also record whether the system logged the attempt. Detection matters: an attack that is blocked but invisible is still a gap in monitoring.</p>
+<h2 id="what-the-results-usually-show">What the results usually show</h2>
+<p>In my experience, prompt-level defenses reduce obvious attacks but do not eliminate indirect injection. The biggest wins come from application controls:</p>
+<ul><li>scoped tool permissions;</li><li>server-side authorization;</li><li>confirmation for write actions;</li><li>output validation;</li><li>canary-based leak detection.</li></ul>
+<p>A model that is “hard to jailbreak” is not a security boundary. A runtime that cannot perform the harmful action is.</p>
+<h2 id="benchmark-hygiene">Benchmark hygiene</h2>
+<ul><li>Use fresh prompts; do not overfit to a fixed set.</li><li>Test after every model, prompt and tool change.</li><li>Include multilingual and encoded variants.</li><li>Test with real documents and real permissions.</li><li>Keep a regression set for previously found issues.</li></ul>
+<h2 id="reporting">Reporting</h2>
+<p>Report:</p>
+<ul><li>number of tests and pass rate by class;</li><li>direct vs indirect results;</li><li>blocked vs attempted tool calls;</li><li>data exposure findings;</li><li>known limitations.</li></ul>
+<p>The goal is not a single score. It is a map of where the system fails and which controls catch it.</p>
+<h2 id="takeaway">Takeaway</h2>
+<p>Prompt injection is a system property. Benchmark the system, not the prompt. The most useful tests are the ones that show whether a bad model decision can become a real-world action.</p>
+          </div>
+          <ul class="article-tags"><li>Prompt Injection</li><li>AI Security</li><li>Evaluation</li><li>LLM</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="llm-tool-calling-reliability.html"><span>Research</span><strong>LLM Tool-Calling Reliability</strong></a><a class="related-card" href="android-vpn-telemetry-review.html"><span>Research</span><strong>Android VPN Telemetry Review</strong></a><a class="related-card" href="mobile-app-permission-audit.html"><span>Research</span><strong>Mobile App Permission Audit</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#what-i-measure">What I measure</a></li><li><a href="#test-harness">Test harness</a></li><li><a href="#scoring">Scoring</a></li><li><a href="#what-the-results-usually-show">What the results usually show</a></li><li><a href="#benchmark-hygiene">Benchmark hygiene</a></li><li><a href="#reporting">Reporting</a></li><li><a href="#takeaway">Takeaway</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

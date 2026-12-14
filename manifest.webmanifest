@@ -1,11 +1,11 @@
 {
-  "name": "Zubair Alam — AI Software Engineer",
+  "name": "Zubair Alam — AI Software Engineer & Cybersecurity Specialist",
   "short_name": "Zubair Alam",
-  "description": "AI Software Engineer and founder of Ryza Dev — building and shipping AI-powered mobile apps, web platforms and autonomous systems.",
+  "description": "AI Software Engineer and Cybersecurity Specialist — building and securing AI-powered mobile apps, web platforms, VPNs and autonomous systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#08090a",
+  "theme_color": "#08090a",
   "icons": [
     { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }

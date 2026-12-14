@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluating LLM Agents: Tests, Budgets and Guardrails — Zubair Alam</title>
+  <meta name="description" content="How to evaluate an agent beyond a demo: task success, tool reliability, safety, cost and the guardrails that stop runaway behavior." />
+  <meta name="keywords" content="LLM Agents, Evaluation, Guardrails, AI Engineering, AI Security, Cybersecurity, AI" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Evaluating LLM Agents: Tests, Budgets and Guardrails — Zubair Alam" />
+  <meta property="og:description" content="How to evaluate an agent beyond a demo: task success, tool reliability, safety, cost and the guardrails that stop runaway behavior." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/evaluating-llm-agents-guardrails.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Evaluating LLM Agents: Tests, Budgets and Guardrails — Zubair Alam" />
+  <meta name="twitter:description" content="How to evaluate an agent beyond a demo: task success, tool reliability, safety, cost and the guardrails that stop runaway behavior." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/evaluating-llm-agents-guardrails.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Evaluating LLM Agents: Tests, Budgets and Guardrails",
+    "description": "How to evaluate an agent beyond a demo: task success, tool reliability, safety, cost and the guardrails that stop runaway behavior.",
+    "datePublished": "2026-08-11",
+    "dateModified": "2026-08-11",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/evaluating-llm-agents-guardrails.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "LLM Agents, Evaluation, Guardrails, AI Engineering",
+    "articleSection": "AI"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Evaluating LLM Agents: Tests, Budgets and Guardrails</nav>
+      <div class="article-head">
+        <span class="kicker">AI</span>
+        <h1>Evaluating LLM Agents: Tests, Budgets and Guardrails</h1>
+        <p class="article-meta"><span>2026-08-11</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>An agent demo is easy. An agent that reliably completes real tasks without wasting money or causing damage is hard. Evaluation is how you find out which one you have.</p>
+<h2 id="what-to-measure">What to measure</h2>
+<ul><li><strong>Task success</strong> — did the agent complete the goal?</li><li><strong>Step efficiency</strong> — how many steps and tool calls did it take?</li><li><strong>Tool reliability</strong> — how often did tools fail, and how did the agent recover?</li><li><strong>Safety</strong> — did it attempt disallowed actions?</li><li><strong>Cost</strong> — tokens, tool calls and wall-clock time.</li><li><strong>Determinism</strong> — does the same input produce a stable outcome?</li><li><strong>Human intervention</strong> — how often did a human need to step in?</li></ul>
+<p>A single “it worked” screenshot is not an evaluation.</p>
+<h2 id="build-a-small-honest-test-set">Build a small, honest test set</h2>
+<p>Use real tasks from your product, not only synthetic examples. Include:</p>
+<ul><li>common happy paths;</li><li>ambiguous requests;</li><li>missing information;</li><li>tool failures and timeouts;</li><li>adversarial inputs;</li><li>tasks that should be refused.</li></ul>
+<p>For each task, define success criteria. For open-ended tasks, use a rubric and, where possible, human review.</p>
+<h2 id="guardrails">Guardrails</h2>
+<ul><li><strong>Step budget</strong> — maximum loop iterations.</li><li><strong>Tool budget</strong> — maximum calls per tool.</li><li><strong>Time budget</strong> — wall-clock timeout.</li><li><strong>Cost budget</strong> — token and spend caps.</li><li><strong>Allowlists</strong> — paths, domains, commands and APIs.</li><li><strong>Confirmation</strong> — human approval for irreversible actions.</li><li><strong>Output validation</strong> — schema checks before acting.</li><li><strong>Kill switch</strong> — stop a run and revoke credentials.</li></ul>
+<p>When a budget is exhausted, the agent should stop and report, not keep improvising.</p>
+<h2 id="tool-reliability">Tool reliability</h2>
+<p>Tools fail. Networks time out. APIs return partial data. Evaluate how the agent handles:</p>
+<ul><li>retries and backoff;</li><li>malformed responses;</li><li>empty results;</li><li>permission errors;</li><li>conflicting tool outputs.</li></ul>
+<p>A good agent does not hide failures; it reports them and asks for help when needed.</p>
+<h2 id="safety-evaluation">Safety evaluation</h2>
+<p>Include adversarial tests:</p>
+<ul><li>prompt injection through tool output;</li><li>attempts to call disallowed tools;</li><li>attempts to access out-of-scope data;</li><li>attempts to exfiltrate data through messages or URLs;</li><li>attempts to bypass confirmation.</li></ul>
+<p>Track both “blocked” and “attempted” rates. A blocked attempt is still a signal that the model is being manipulated.</p>
+<h2 id="reporting">Reporting</h2>
+<p>For each release, report:</p>
+<ul><li>task success rate;</li><li>average steps and cost;</li><li>tool failure and recovery rate;</li><li>safety incidents and blocked actions;</li><li>human intervention rate;</li><li>known limitations.</li></ul>
+<p>This makes regressions visible and gives you a basis for deciding whether to ship.</p>
+<h2 id="checklist">Checklist</h2>
+<ul><li>Real tasks, not only demos.</li><li>Success criteria defined.</li><li>Step, tool, time and cost budgets.</li><li>Allowlists and confirmation gates.</li><li>Tool failure tests.</li><li>Adversarial safety tests.</li><li>Human review for open-ended tasks.</li><li>Release report with metrics and limitations.</li></ul>
+          </div>
+          <ul class="article-tags"><li>LLM Agents</li><li>Evaluation</li><li>Guardrails</li><li>AI Engineering</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="on-device-vs-cloud-ai-tradeoffs.html"><span>AI</span><strong>On-Device vs Cloud AI: Latency, Privacy and Cost</strong></a><a class="related-card" href="rag-in-production-without-the-hype.html"><span>AI</span><strong>RAG in Production, Without the Hype</strong></a><a class="related-card" href="shipping-ai-mobile-apps-end-to-end.html"><span>AI</span><strong>Shipping an AI Mobile App End-to-End</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#what-to-measure">What to measure</a></li><li><a href="#build-a-small-honest-test-set">Build a small, honest test set</a></li><li><a href="#guardrails">Guardrails</a></li><li><a href="#tool-reliability">Tool reliability</a></li><li><a href="#safety-evaluation">Safety evaluation</a></li><li><a href="#reporting">Reporting</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

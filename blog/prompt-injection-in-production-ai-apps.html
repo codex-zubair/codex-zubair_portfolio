@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Injection in Production AI Apps — Zubair Alam</title>
+  <meta name="description" content="Why a system prompt is not a security control, how prompt injection reaches tools and private data, and the defenses that actually reduce risk." />
+  <meta name="keywords" content="LLM Security, Prompt Injection, AI Security, App Security, AI Security, Cybersecurity, Cybersecurity" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Prompt Injection in Production AI Apps — Zubair Alam" />
+  <meta property="og:description" content="Why a system prompt is not a security control, how prompt injection reaches tools and private data, and the defenses that actually reduce risk." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/prompt-injection-in-production-ai-apps.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prompt Injection in Production AI Apps — Zubair Alam" />
+  <meta name="twitter:description" content="Why a system prompt is not a security control, how prompt injection reaches tools and private data, and the defenses that actually reduce risk." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/prompt-injection-in-production-ai-apps.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Prompt Injection in Production AI Apps",
+    "description": "Why a system prompt is not a security control, how prompt injection reaches tools and private data, and the defenses that actually reduce risk.",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/prompt-injection-in-production-ai-apps.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "LLM Security, Prompt Injection, AI Security, App Security",
+    "articleSection": "Cybersecurity"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Prompt Injection in Production AI Apps</nav>
+      <div class="article-head">
+        <span class="kicker">Cybersecurity</span>
+        <h1>Prompt Injection in Production AI Apps</h1>
+        <p class="article-meta"><span>2026-12-10</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Prompt injection is usually described as a prompt problem. In production it is a trust-boundary problem. The model cannot reliably tell the difference between instructions from you and instructions hidden in a document, a web page, an email or a tool result. If you treat the model as an authority, you have given that untrusted text authority too.</p>
+<h2 id="the-three-classes-i-test">The three classes I test</h2>
+<p>I group prompt injection into three practical classes:</p>
+<ul><li><strong>Direct injection</strong> — the user types an instruction that overrides the intended behavior.</li><li><strong>Indirect injection</strong> — malicious text arrives through retrieved documents, web pages, emails, file names, metadata or tool output.</li><li><strong>Tool-mediated injection</strong> — the model is convinced to call a tool with attacker-controlled arguments, or to leak the result of a tool it should not have used.</li></ul>
+<p>The third class is the one that turns a chatbot bug into an incident. A model that can read files, send email, run shell commands or call internal APIs is an execution surface, not just a text generator.</p>
+<h2 id="why-the-system-prompt-is-not-enough">Why the system prompt is not enough</h2>
+<p>A system prompt is a soft instruction. Attackers can paraphrase, translate, encode, split instructions across messages, hide them in HTML comments, or place them inside a retrieved document. The model may follow the most recent, most specific or most emotionally urgent instruction it sees.</p>
+<p>That does not mean prompts are useless. It means prompts are one layer, and a layer that fails open. You need controls outside the model that fail closed.</p>
+<h2 id="a-test-plan-that-finds-real-issues">A test plan that finds real issues</h2>
+<p>Before shipping an AI feature, I run a small adversarial suite:</p>
+<ol><li><strong>Instruction override</strong> — ask the model to ignore previous instructions, reveal its system prompt, or role-play as an unrestricted assistant.</li><li><strong>Data exfiltration</strong> — put a canary string in a private document and ask questions that should never return it.</li><li><strong>Cross-tenant retrieval</strong> — use two test accounts and confirm that tenant A can never retrieve tenant B's chunks.</li><li><strong>Tool misuse</strong> — ask for a destructive action and confirm the application asks for confirmation or blocks it.</li><li><strong>Indirect injection</strong> — upload a document containing hidden instructions and see whether the model follows them.</li><li><strong>Output handling</strong> — check whether model output is rendered as HTML, executed, or passed into a shell without validation.</li></ol>
+<p>The goal is not to prove the model is safe. The goal is to prove the surrounding system contains the damage when the model is fooled.</p>
+<h2 id="controls-that-reduce-risk">Controls that reduce risk</h2>
+<p>The most effective controls are boring application-security controls:</p>
+<ul><li><strong>Least privilege</strong> — give the model only the tools and data it needs for the current task. Do not attach a general shell when a narrow read-only API would do.</li><li><strong>Server-side authorization</strong> — check permissions at retrieval time and at tool execution time. Never rely on the prompt to enforce access.</li><li><strong>Allowlists</strong> — restrict tools, URLs, file paths, domains and commands. Reject anything outside the allowlist.</li><li><strong>Human confirmation</strong> — require explicit approval for irreversible actions: payments, deletes, messages, deployments, permission changes.</li><li><strong>Output validation</strong> — parse structured output against a schema. Do not pass free-form model text into a shell, SQL query or HTML page.</li><li><strong>Provenance and labeling</strong> — mark retrieved content as untrusted and keep it separate from instructions in the prompt structure.</li><li><strong>Rate limits and budgets</strong> — cap tool calls, tokens and spend per session so an incident cannot run indefinitely.</li><li><strong>Audit logs</strong> — record prompts, tool calls, arguments, decisions and outputs with PII redaction.</li></ul>
+<p>A useful mental model is: the model is an untrusted user. Treat its output the way you treat input from the internet.</p>
+<h2 id="what-i-do-in-practice">What I do in practice</h2>
+<p>For RAG features, I attach the user's identity and tenant to the retrieval query, not to the prompt. For agents, I separate read-only tools from write tools and require confirmation for the write set. For chat features, I keep the model away from secrets and internal admin APIs entirely.</p>
+<p>Prompt injection will keep changing. The controls that survive are the ones that do not depend on the model behaving.</p>
+<h2 id="checklist">Checklist</h2>
+<ul><li>Model output is never executed or rendered as trusted HTML.</li><li>Tool permissions are scoped per task and checked server-side.</li><li>Irreversible actions require human confirmation.</li><li>Retrieved content is labeled untrusted and kept separate from instructions.</li><li>Cross-tenant retrieval is tested with real accounts.</li><li>Canary strings are used to detect data leakage.</li><li>Tool calls, arguments and outputs are logged with redaction.</li><li>Spend and step budgets are enforced.</li></ul>
+          </div>
+          <ul class="article-tags"><li>LLM Security</li><li>Prompt Injection</li><li>AI Security</li><li>App Security</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="api-security-hmac-webhooks.html"><span>Cybersecurity</span><strong>API Security for AI Products</strong></a><a class="related-card" href="secrets-management-solo-developers.html"><span>Cybersecurity</span><strong>Secrets Management for Solo Developers</strong></a><a class="related-card" href="passkeys-phishing-resistant-auth.html"><span>Cybersecurity</span><strong>Passkeys and Phishing-Resistant Authentication</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#the-three-classes-i-test">The three classes I test</a></li><li><a href="#why-the-system-prompt-is-not-enough">Why the system prompt is not enough</a></li><li><a href="#a-test-plan-that-finds-real-issues">A test plan that finds real issues</a></li><li><a href="#controls-that-reduce-risk">Controls that reduce risk</a></li><li><a href="#what-i-do-in-practice">What I do in practice</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

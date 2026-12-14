@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Permissions: Least Privilege in Practice — Zubair Alam</title>
+  <meta name="description" content="Every permission is attack surface and a store-review risk. A practical way to decide what your app really needs." />
+  <meta name="keywords" content="Android, Permissions, Privacy, App Security, AI Security, Cybersecurity, Mobile Security" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Mobile Permissions: Least Privilege in Practice — Zubair Alam" />
+  <meta property="og:description" content="Every permission is attack surface and a store-review risk. A practical way to decide what your app really needs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/mobile-permissions-least-privilege.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mobile Permissions: Least Privilege in Practice — Zubair Alam" />
+  <meta name="twitter:description" content="Every permission is attack surface and a store-review risk. A practical way to decide what your app really needs." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/mobile-permissions-least-privilege.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Mobile Permissions: Least Privilege in Practice",
+    "description": "Every permission is attack surface and a store-review risk. A practical way to decide what your app really needs.",
+    "datePublished": "2026-10-06",
+    "dateModified": "2026-10-06",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/mobile-permissions-least-privilege.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Android, Permissions, Privacy, App Security",
+    "articleSection": "Mobile Security"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Mobile Permissions: Least Privilege in Practice</nav>
+      <div class="article-head">
+        <span class="kicker">Mobile Security</span>
+        <h1>Mobile Permissions: Least Privilege in Practice</h1>
+        <p class="article-meta"><span>2026-10-06</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Mobile permissions are a product decision, a security decision and a store-review decision at the same time. The default should be no permission until a feature genuinely needs it. In practice, apps accumulate permissions because a plugin asked for them or because “we might need it later.”</p>
+<h2 id="start-from-features-not-apis">Start from features, not APIs</h2>
+<p>List the user-facing features. For each one, ask what data it needs and when. Then choose the narrowest permission that supports it.</p>
+<ul><li>A QR scanner needs camera access while scanning, not at launch.</li><li>A file-sharing app needs selected files, not all storage.</li><li>A VPN app needs the VPN service permission, not contacts.</li><li>A notes app does not need location.</li></ul>
+<p>If a feature can work with a system picker instead of broad access, use the picker. Android's photo picker and document picker are good examples.</p>
+<h2 id="just-in-time-requests">Just-in-time requests</h2>
+<p>Ask for a permission when the user triggers the feature, with a clear explanation. Do not ask for everything on first launch. A permission prompt without context is a conversion killer and a trust problem.</p>
+<p>Handle denial gracefully. The app should still work for everything that does not need the permission.</p>
+<h2 id="review-third-party-sdks">Review third-party SDKs</h2>
+<p>SDKs bring permissions and trackers. Audit what each dependency declares and what it actually uses. Remove SDKs you do not need. Prefer SDKs that let you disable automatic collection. Check the merged manifest, not just your source manifest.</p>
+<h2 id="android-specifics">Android specifics</h2>
+<ul><li>Use <code>android:maxSdkVersion</code> where a permission is only needed on older versions.</li><li>Review <code><uses-permission></code> and <code><uses-feature></code> in the merged manifest.</li><li>Scope storage access with the Storage Access Framework or photo picker.</li><li>Avoid <code>QUERY_ALL_PACKAGES</code> unless the core function requires it; it is a Play policy risk.</li><li>Declare the VPN service correctly and keep the foreground service notification honest.</li><li>Remove permissions that are no longer used.</li></ul>
+<h2 id="ios-specifics">iOS specifics</h2>
+<ul><li>Use limited photo access where possible.</li><li>Explain purpose strings clearly; vague strings get rejected.</li><li>Avoid background modes you do not use.</li><li>Review tracking permissions and App Store privacy labels.</li></ul>
+<h2 id="store-review-and-data-safety">Store review and data safety</h2>
+<p>Permissions must match the data-safety form and the privacy policy. If you declare no data collection but an SDK collects an identifier, that is a policy problem. Review the data-safety section after every dependency change.</p>
+<h2 id="checklist">Checklist</h2>
+<ul><li>Every permission maps to a real feature.</li><li>Permissions are requested just in time with context.</li><li>The app works when permissions are denied.</li><li>Third-party SDK permissions are audited.</li><li>The merged manifest is reviewed.</li><li>Unused permissions are removed.</li><li>Data-safety and privacy labels match actual behavior.</li><li>Store policy-sensitive permissions have a clear justification.</li></ul>
+          </div>
+          <ul class="article-tags"><li>Android</li><li>Permissions</li><li>Privacy</li><li>App Security</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="android-app-hardening-keystore-root-tamper.html"><span>Mobile Security</span><strong>Android App Hardening: Keystore, Root and Tamper Checks</strong></a><a class="related-card" href="owasp-mobile-top-10-flutter.html"><span>Mobile Security</span><strong>OWASP Mobile Top 10 in Flutter</strong></a><a class="related-card" href="android-reverse-engineering-integrity.html"><span>Mobile Security</span><strong>Android Reverse Engineering and App Integrity</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#start-from-features-not-apis">Start from features, not APIs</a></li><li><a href="#just-in-time-requests">Just-in-time requests</a></li><li><a href="#review-third-party-sdks">Review third-party SDKs</a></li><li><a href="#android-specifics">Android specifics</a></li><li><a href="#ios-specifics">iOS specifics</a></li><li><a href="#store-review-and-data-safety">Store review and data safety</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

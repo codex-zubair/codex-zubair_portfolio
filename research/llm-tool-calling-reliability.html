@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Tool-Calling Reliability — Zubair Alam</title>
+  <meta name="description" content="Where tool-calling agents fail when tools have real permissions, and the runtime guardrails that improve reliability." />
+  <meta name="keywords" content="LLM Agents, Tool Calling, Reliability, AI Security, AI Security, Cybersecurity, Research" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="LLM Tool-Calling Reliability — Zubair Alam" />
+  <meta property="og:description" content="Where tool-calling agents fail when tools have real permissions, and the runtime guardrails that improve reliability." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/research/llm-tool-calling-reliability.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LLM Tool-Calling Reliability — Zubair Alam" />
+  <meta name="twitter:description" content="Where tool-calling agents fail when tools have real permissions, and the runtime guardrails that improve reliability." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/research/llm-tool-calling-reliability.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "LLM Tool-Calling Reliability",
+    "description": "Where tool-calling agents fail when tools have real permissions, and the runtime guardrails that improve reliability.",
+    "datePublished": "2026-11-26",
+    "dateModified": "2026-11-26",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/research/llm-tool-calling-reliability.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "LLM Agents, Tool Calling, Reliability, AI Security",
+    "articleSection": "Research"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="index.html" class="active">Research</a>
+      <a href="../blog/">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Research</a><span>/</span>LLM Tool-Calling Reliability</nav>
+      <div class="article-head">
+        <span class="kicker">Research</span>
+        <h1>LLM Tool-Calling Reliability</h1>
+        <p class="article-meta"><span>2026-11-26</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Tool calling is the bridge between a language model and the real world. It is also where reliability problems become security problems. A model that misreads an argument can delete the wrong file; a model that retries a failed payment can charge twice.</p>
+<h2 id="failure-modes-i-see">Failure modes I see</h2>
+<ul><li><strong>Argument errors</strong> — wrong type, missing field, wrong ID, wrong path.</li><li><strong>Tool selection errors</strong> — choosing a plausible but wrong tool.</li><li><strong>Hallucinated tools</strong> — calling a function that does not exist.</li><li><strong>State confusion</strong> — acting on stale context after a tool result.</li><li><strong>Retry storms</strong> — retrying a non-idempotent action.</li><li><strong>Silent failures</strong> — treating an error response as success.</li><li><strong>Injection through tool output</strong> — following instructions in data.</li></ul>
+<h2 id="what-helps">What helps</h2>
+<p><strong>Strict schemas.</strong> Define tool arguments with types, enums, formats and required fields. Reject invalid calls before execution.</p>
+<p><strong>Validation at the boundary.</strong> Do not trust the model's arguments. Validate paths, IDs, domains and ranges in the runtime.</p>
+<p><strong>Idempotency.</strong> Give write operations idempotency keys. Make retries safe.</p>
+<p><strong>Explicit error handling.</strong> Return structured errors and require the model to acknowledge them. Do not let it “assume success.”</p>
+<p><strong>Budgets.</strong> Cap steps, tool calls and retries. When the budget is exhausted, stop and report.</p>
+<p><strong>Confirmation.</strong> Require human approval for irreversible actions. Show the exact action and arguments.</p>
+<p><strong>Sandboxing.</strong> Run tools with the least privilege and network access they need.</p>
+<h2 id="measuring-reliability">Measuring reliability</h2>
+<p>I track:</p>
+<ul><li>tool-call success rate;</li><li>schema validation failure rate;</li><li>retry rate;</li><li>human intervention rate;</li><li>task completion rate;</li><li>cost per completed task.</li></ul>
+<p>A high tool success rate can hide a low task success rate. Measure the outcome, not just the calls.</p>
+<h2 id="the-reliability-security-link">The reliability-security link</h2>
+<p>Many reliability fixes are also security fixes:</p>
+<ul><li>schema validation blocks malformed and malicious arguments;</li><li>idempotency prevents duplicate actions;</li><li>confirmation blocks injection-driven writes;</li><li>budgets stop runaway loops;</li><li>sandboxing limits blast radius.</li></ul>
+<h2 id="takeaway">Takeaway</h2>
+<p>Assume the model will call the wrong tool with the wrong arguments. Design the runtime so that the worst case is a blocked action and a clear error, not an incident.</p>
+          </div>
+          <ul class="article-tags"><li>LLM Agents</li><li>Tool Calling</li><li>Reliability</li><li>AI Security</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-benchmark-notes.html"><span>Research</span><strong>Prompt Injection Benchmark Notes</strong></a><a class="related-card" href="android-vpn-telemetry-review.html"><span>Research</span><strong>Android VPN Telemetry Review</strong></a><a class="related-card" href="mobile-app-permission-audit.html"><span>Research</span><strong>Mobile App Permission Audit</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#failure-modes-i-see">Failure modes I see</a></li><li><a href="#what-helps">What helps</a></li><li><a href="#measuring-reliability">Measuring reliability</a></li><li><a href="#the-reliability-security-link">The reliability-security link</a></li><li><a href="#takeaway">Takeaway</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

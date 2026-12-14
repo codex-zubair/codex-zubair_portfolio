@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Hardening for Small Teams — Zubair Alam</title>
+  <meta name="description" content="The cloud controls that matter most when you are the whole ops team: identity, network, secrets, backups and monitoring." />
+  <meta name="keywords" content="Cloud Security, DevOps, Infrastructure, Security, AI Security, Cybersecurity, Cybersecurity" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Cloud Hardening for Small Teams — Zubair Alam" />
+  <meta property="og:description" content="The cloud controls that matter most when you are the whole ops team: identity, network, secrets, backups and monitoring." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/cloud-hardening-small-teams.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cloud Hardening for Small Teams — Zubair Alam" />
+  <meta name="twitter:description" content="The cloud controls that matter most when you are the whole ops team: identity, network, secrets, backups and monitoring." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/cloud-hardening-small-teams.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Cloud Hardening for Small Teams",
+    "description": "The cloud controls that matter most when you are the whole ops team: identity, network, secrets, backups and monitoring.",
+    "datePublished": "2026-09-04",
+    "dateModified": "2026-09-04",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/cloud-hardening-small-teams.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Cloud Security, DevOps, Infrastructure, Security",
+    "articleSection": "Cybersecurity"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Cloud Hardening for Small Teams</nav>
+      <div class="article-head">
+        <span class="kicker">Cybersecurity</span>
+        <h1>Cloud Hardening for Small Teams</h1>
+        <p class="article-meta"><span>2026-09-04</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Small teams often run production on a single VPS or a small cloud account. That is fine. What is not fine is leaving the defaults in place. A few high-leverage controls cover most of the risk.</p>
+<h2 id="identity-first">Identity first</h2>
+<ul><li>Use strong authentication for the cloud console and SSH.</li><li>Enable MFA on every admin account.</li><li>Use separate accounts or projects for production and experiments.</li><li>Follow least privilege; do not use the root account for daily work.</li><li>Remove unused users, keys and service accounts.</li><li>Prefer short-lived credentials over long-lived access keys.</li></ul>
+<p>Most cloud incidents start with compromised credentials. Identity hygiene is the highest-value work.</p>
+<h2 id="network">Network</h2>
+<ul><li>Expose only the ports you need. Put services behind a reverse proxy.</li><li>Use a firewall and restrict SSH to known addresses or a bastion/VPN.</li><li>Keep databases on private networks.</li><li>Use TLS everywhere, including internal service calls where practical.</li><li>Segment public and private services.</li><li>Rate-limit public endpoints.</li></ul>
+<p>If a service does not need to be public, make it private.</p>
+<h2 id="secrets">Secrets</h2>
+<ul><li>Store secrets in a secret manager or platform config, not in the repo.</li><li>Rotate keys on a schedule and after any exposure.</li><li>Do not put secrets in container images or build logs.</li><li>Use per-environment credentials.</li><li>Audit who can read production secrets.</li></ul>
+<h2 id="backups-and-recovery">Backups and recovery</h2>
+<ul><li>Back up databases and configuration.</li><li>Encrypt backups and restrict access.</li><li>Test restore, not just backup.</li><li>Keep an offline or separate-account copy for ransomware resilience.</li><li>Document recovery steps.</li></ul>
+<p>A backup you have never restored is a hope, not a plan.</p>
+<h2 id="monitoring-and-logging">Monitoring and logging</h2>
+<ul><li>Enable audit logs for the cloud account.</li><li>Monitor authentication failures, privilege changes and unusual egress.</li><li>Keep logs long enough to investigate an incident.</li><li>Alert on cost spikes and unusual usage.</li><li>Redact secrets and PII in application logs.</li></ul>
+<p>For a small team, a few meaningful alerts beat a noisy dashboard.</p>
+<h2 id="patching-and-dependencies">Patching and dependencies</h2>
+<ul><li>Keep the OS, runtime and dependencies patched.</li><li>Automate updates where safe; review breaking changes.</li><li>Remove unused services and packages.</li><li>Scan container images and dependencies.</li><li>Rebuild rather than patching running containers by hand.</li></ul>
+<h2 id="a-realistic-baseline">A realistic baseline</h2>
+<ol><li>MFA on all admin accounts.</li><li>SSH key-only, restricted by address.</li><li>Firewall with only necessary ports.</li><li>Secrets in a manager, not the repo.</li><li>Encrypted backups with tested restore.</li><li>Audit logging and a few key alerts.</li><li>Monthly patch and access review.</li></ol>
+<h2 id="checklist">Checklist</h2>
+<ul><li>MFA and least privilege on admin accounts.</li><li>Public surface minimized.</li><li>Databases private.</li><li>Secrets managed and rotated.</li><li>Backups encrypted and restore-tested.</li><li>Audit logs and alerts enabled.</li><li>Patching and dependency scanning in place.</li><li>Access reviewed regularly.</li></ul>
+          </div>
+          <ul class="article-tags"><li>Cloud Security</li><li>DevOps</li><li>Infrastructure</li><li>Security</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-in-production-ai-apps.html"><span>Cybersecurity</span><strong>Prompt Injection in Production AI Apps</strong></a><a class="related-card" href="api-security-hmac-webhooks.html"><span>Cybersecurity</span><strong>API Security for AI Products</strong></a><a class="related-card" href="secrets-management-solo-developers.html"><span>Cybersecurity</span><strong>Secrets Management for Solo Developers</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#identity-first">Identity first</a></li><li><a href="#network">Network</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#backups-and-recovery">Backups and recovery</a></li><li><a href="#monitoring-and-logging">Monitoring and logging</a></li><li><a href="#patching-and-dependencies">Patching and dependencies</a></li><li><a href="#a-realistic-baseline">A realistic baseline</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

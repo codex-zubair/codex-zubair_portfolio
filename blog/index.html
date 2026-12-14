@@ -3,97 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog — Zubair Alam, AI Software Engineer</title>
-  <meta name="description" content="Engineering notes from Zubair Alam, AI Software Engineer — building and shipping AI mobile apps, RAG systems, VPN clients and on-device agents." />
-  <meta name="keywords" content="Zubair Alam, AI Software Engineer, blog, LLM, RAG, Flutter, WireGuard, AI agents" />
+  <title>Writing — Zubair Alam</title>
+  <meta name="description" content="AI engineering, cybersecurity and software notes from Zubair Alam." />
+  <meta name="keywords" content="AI, cybersecurity, app security, AI security, Flutter, Android, LLM, VPN, software engineering" />
   <meta name="author" content="Zubair Alam" />
-  <meta property="og:title" content="Blog — Zubair Alam, AI Software Engineer" />
-  <meta property="og:description" content="Engineering notes on shipping AI products — mobile, web, agents and autonomous systems." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Writing — Zubair Alam" />
+  <meta property="og:description" content="AI engineering, cybersecurity and software notes from Zubair Alam." />
+  <meta property="og:type" content="article" />
   <meta property="og:url" content="https://codexzubair.com/blog/" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Writing — Zubair Alam" />
+  <meta name="twitter:description" content="AI engineering, cybersecurity and software notes from Zubair Alam." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
   <link rel="canonical" href="https://codexzubair.com/blog/" />
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../pages.css" />
+  
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="aurora" aria-hidden="true">
-    <span class="aurora-a"></span>
-    <span class="aurora-b"></span>
-    <span class="aurora-c"></span>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
   </div>
-  <div class="noise" aria-hidden="true"></div>
-
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
   <header class="nav" id="nav">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
       <span class="brand-mark">ZA</span>
       <span class="brand-text">Zubair Alam</span>
     </a>
-    <nav class="nav-links">
-      <a href="../index.html#about">About</a>
-      <a href="../index.html#apps">Apps</a>
+    <nav class="nav-links" aria-label="Primary">
       <a href="../index.html#work">Work</a>
-      <a href="../index.html#writing">Writing</a>
-      <a href="index.html">Blog</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
-    <a class="nav-cta" href="../index.html#contact">Start a project</a>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <main class="page-wrap wide">
-    <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span> Blog</nav>
-    <div class="article-head">
-      <span class="kicker">Writing</span>
-      <h1>Notes on building &amp; shipping AI products</h1>
-      <p class="article-meta"><span>By Zubair Alam · AI Software Engineer</span></p>
-    </div>
+  <main>
 
-    <div class="post-list">
-      <a class="post-item" href="shipping-ai-mobile-apps-end-to-end.html">
-        <span class="blog-date">Engineering</span>
-        <h3>Shipping an AI Mobile App End-to-End: Idea to Google Play</h3>
-        <p>The full pipeline — scoping, the AI layer, Flutter delivery, and getting past store review without rewrites.</p>
-        <span class="blog-more">Read post →</span>
-      </a>
-      <a class="post-item" href="rag-in-production-without-the-hype.html">
-        <span class="blog-date">AI</span>
-        <h3>RAG in Production, Without the Hype</h3>
-        <p>What actually matters when retrieval has to work for real users — chunking, evals, guardrails and cost.</p>
-        <span class="blog-more">Read post →</span>
-      </a>
-      <a class="post-item" href="wireguard-vpn-to-google-play.html">
-        <span class="blog-date">Mobile</span>
-        <h3>Shipping a WireGuard VPN to Google Play</h3>
-        <p>Native tunneling, the VPN service declaration, data-safety forms and how to survive store review.</p>
-        <span class="blog-more">Read post →</span>
-      </a>
-      <a class="post-item" href="on-device-ai-agents-tool-calling.html">
-        <span class="blog-date">Agents</span>
-        <h3>On-Device AI Agents with LLM Tool-Calling</h3>
-        <p>Designing reliable agents that automate real phone and desktop workflows — safely and predictably.</p>
-        <span class="blog-more">Read post →</span>
-      </a>
-    </div>
-
-    <div class="article-cta">
-      <h3>Want me to build something like this?</h3>
-      <p>I take AI products from idea to the store — mobile, web and autonomous systems.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
-        <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+    <div class="blog-page">
+      <div class="article-head">
+        <span class="kicker">Writing</span>
+        <h1>Writing</h1>
+        <p class="article-meta"><span>AI engineering, cybersecurity and the places they meet.</span></p>
       </div>
+      <input class="blog-search" id="blogSearch" type="search" placeholder="Search 25 posts..." aria-label="Search posts" />
+      <div class="blog-filters" role="group" aria-label="Filter posts"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="cybersecurity">Cybersecurity</button><button class="filter" data-filter="ai-security">AI Security</button><button class="filter" data-filter="ai">AI</button><button class="filter" data-filter="mobile-security">Mobile Security</button><button class="filter" data-filter="mobile">Mobile</button><button class="filter" data-filter="security">Security</button><button class="filter" data-filter="engineering">Engineering</button></div>
+      <div class="post-grid" id="postGrid"><a class="post-card" href="prompt-injection-in-production-ai-apps.html" data-cat="cybersecurity" data-search="prompt injection in production ai apps why a system prompt is not a security control, how prompt injection reaches tools and private data, and the defenses that actually reduce risk. cybersecurity">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>Prompt Injection in Production AI Apps</h3>
+          <p>Why a system prompt is not a security control, how prompt injection reaches tools and private data, and the defenses that actually reduce risk.</p>
+          <span class="post-meta">2026-12-10 · 4 min read</span>
+        </a><a class="post-card" href="securing-rag-pipelines.html" data-cat="ai-security" data-search="securing rag pipelines poisoning, leakage and retrieval integrity: the security work behind an ai feature that answers from private data. ai security">
+          <span class="post-cat">AI Security</span>
+          <h3>Securing RAG Pipelines</h3>
+          <p>Poisoning, leakage and retrieval integrity: the security work behind an AI feature that answers from private data.</p>
+          <span class="post-meta">2026-12-06 · 4 min read</span>
+        </a><a class="post-card" href="android-app-hardening-keystore-root-tamper.html" data-cat="mobile-security" data-search="android app hardening: keystore, root and tamper checks a practical android hardening checklist for apps that handle money, identity or private data — from keystore usage to play integrity. mobile security">
+          <span class="post-cat">Mobile Security</span>
+          <h3>Android App Hardening: Keystore, Root and Tamper Checks</h3>
+          <p>A practical Android hardening checklist for apps that handle money, identity or private data — from keystore usage to Play Integrity.</p>
+          <span class="post-meta">2026-11-30 · 4 min read</span>
+        </a><a class="post-card" href="wireguard-vpn-threat-model.html" data-cat="security" data-search="threat modeling a consumer wireguard vpn the assets, trust boundaries and failure modes behind a consumer vpn client — and the controls that keep it honest. security">
+          <span class="post-cat">Security</span>
+          <h3>Threat Modeling a Consumer WireGuard VPN</h3>
+          <p>The assets, trust boundaries and failure modes behind a consumer VPN client — and the controls that keep it honest.</p>
+          <span class="post-meta">2026-11-24 · 4 min read</span>
+        </a><a class="post-card" href="owasp-mobile-top-10-flutter.html" data-cat="mobile-security" data-search="owasp mobile top 10 in flutter the mobile risks that show up in real flutter apps — and the flutter-specific controls that close them. mobile security">
+          <span class="post-cat">Mobile Security</span>
+          <h3>OWASP Mobile Top 10 in Flutter</h3>
+          <p>The mobile risks that show up in real Flutter apps — and the Flutter-specific controls that close them.</p>
+          <span class="post-meta">2026-11-18 · 4 min read</span>
+        </a><a class="post-card" href="api-security-hmac-webhooks.html" data-cat="cybersecurity" data-search="api security for ai products auth, rate limits, webhook signing and the ai-specific abuse cases that break otherwise reasonable apis. cybersecurity">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>API Security for AI Products</h3>
+          <p>Auth, rate limits, webhook signing and the AI-specific abuse cases that break otherwise reasonable APIs.</p>
+          <span class="post-meta">2026-11-12 · 4 min read</span>
+        </a><a class="post-card" href="secrets-management-solo-developers.html" data-cat="cybersecurity" data-search="secrets management for solo developers a practical secrets workflow for one-person teams: stop leaking keys, rotate safely and keep production access out of your code. cybersecurity">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>Secrets Management for Solo Developers</h3>
+          <p>A practical secrets workflow for one-person teams: stop leaking keys, rotate safely and keep production access out of your code.</p>
+          <span class="post-meta">2026-11-06 · 4 min read</span>
+        </a><a class="post-card" href="passkeys-phishing-resistant-auth.html" data-cat="cybersecurity" data-search="passkeys and phishing-resistant authentication why passkeys change the phishing equation, where they still need fallback design, and how to roll them out without locking users out. cybersecurity">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>Passkeys and Phishing-Resistant Authentication</h3>
+          <p>Why passkeys change the phishing equation, where they still need fallback design, and how to roll them out without locking users out.</p>
+          <span class="post-meta">2026-10-30 · 4 min read</span>
+        </a><a class="post-card" href="threat-modeling-ai-agents-tool-access.html" data-cat="ai-security" data-search="threat modeling ai agents with tool access when an agent can read files, run shell commands and call apis, the threat model changes. a practical framework for agent permissions. ai security">
+          <span class="post-cat">AI Security</span>
+          <h3>Threat Modeling AI Agents with Tool Access</h3>
+          <p>When an agent can read files, run shell commands and call APIs, the threat model changes. A practical framework for agent permissions.</p>
+          <span class="post-meta">2026-10-22 · 4 min read</span>
+        </a><a class="post-card" href="secure-file-sharing-e2ee-metadata.html" data-cat="cybersecurity" data-search="secure file sharing: e2ee and the metadata you leak end-to-end encryption protects file contents. it does not protect who talked to whom, when, or how large the file was. design for both. cybersecurity">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>Secure File Sharing: E2EE and the Metadata You Leak</h3>
+          <p>End-to-end encryption protects file contents. It does not protect who talked to whom, when, or how large the file was. Design for both.</p>
+          <span class="post-meta">2026-10-14 · 4 min read</span>
+        </a><a class="post-card" href="mobile-permissions-least-privilege.html" data-cat="mobile-security" data-search="mobile permissions: least privilege in practice every permission is attack surface and a store-review risk. a practical way to decide what your app really needs. mobile security">
+          <span class="post-cat">Mobile Security</span>
+          <h3>Mobile Permissions: Least Privilege in Practice</h3>
+          <p>Every permission is attack surface and a store-review risk. A practical way to decide what your app really needs.</p>
+          <span class="post-meta">2026-10-06 · 4 min read</span>
+        </a><a class="post-card" href="supply-chain-security-mobile-ci.html" data-cat="cybersecurity" data-search="supply-chain security for mobile ci/cd your release pipeline is part of your attack surface. how to protect signing keys, dependencies and build artifacts. cybersecurity">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>Supply-Chain Security for Mobile CI/CD</h3>
+          <p>Your release pipeline is part of your attack surface. How to protect signing keys, dependencies and build artifacts.</p>
+          <span class="post-meta">2026-09-28 · 4 min read</span>
+        </a><a class="post-card" href="android-reverse-engineering-integrity.html" data-cat="mobile-security" data-search="android reverse engineering and app integrity what attackers see when they unpack your apk, what integrity checks can and cannot do, and how to make tampering expensive. mobile security">
+          <span class="post-cat">Mobile Security</span>
+          <h3>Android Reverse Engineering and App Integrity</h3>
+          <p>What attackers see when they unpack your APK, what integrity checks can and cannot do, and how to make tampering expensive.</p>
+          <span class="post-meta">2026-09-20 · 4 min read</span>
+        </a><a class="post-card" href="incident-response-indie-developers.html" data-cat="cybersecurity" data-search="incident response for indie app developers a small-team incident response plan you can actually run: contain, rotate, assess, communicate and learn. cybersecurity">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>Incident Response for Indie App Developers</h3>
+          <p>A small-team incident response plan you can actually run: contain, rotate, assess, communicate and learn.</p>
+          <span class="post-meta">2026-09-12 · 4 min read</span>
+        </a><a class="post-card" href="cloud-hardening-small-teams.html" data-cat="cybersecurity" data-search="cloud hardening for small teams the cloud controls that matter most when you are the whole ops team: identity, network, secrets, backups and monitoring. cybersecurity">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>Cloud Hardening for Small Teams</h3>
+          <p>The cloud controls that matter most when you are the whole ops team: identity, network, secrets, backups and monitoring.</p>
+          <span class="post-meta">2026-09-04 · 4 min read</span>
+        </a><a class="post-card" href="reviewing-ai-generated-code-security.html" data-cat="ai-security" data-search="reviewing ai-generated code for security ai can write a lot of code quickly. a review process for the security bugs it tends to introduce — and the ones it tends to miss. ai security">
+          <span class="post-cat">AI Security</span>
+          <h3>Reviewing AI-Generated Code for Security</h3>
+          <p>AI can write a lot of code quickly. A review process for the security bugs it tends to introduce — and the ones it tends to miss.</p>
+          <span class="post-meta">2026-08-27 · 4 min read</span>
+        </a><a class="post-card" href="on-device-vs-cloud-ai-tradeoffs.html" data-cat="ai" data-search="on-device vs cloud ai: latency, privacy and cost a practical way to choose between on-device and cloud inference for mobile ai features, including the security and privacy trade-offs. ai">
+          <span class="post-cat">AI</span>
+          <h3>On-Device vs Cloud AI: Latency, Privacy and Cost</h3>
+          <p>A practical way to choose between on-device and cloud inference for mobile AI features, including the security and privacy trade-offs.</p>
+          <span class="post-meta">2026-08-19 · 4 min read</span>
+        </a><a class="post-card" href="evaluating-llm-agents-guardrails.html" data-cat="ai" data-search="evaluating llm agents: tests, budgets and guardrails how to evaluate an agent beyond a demo: task success, tool reliability, safety, cost and the guardrails that stop runaway behavior. ai">
+          <span class="post-cat">AI</span>
+          <h3>Evaluating LLM Agents: Tests, Budgets and Guardrails</h3>
+          <p>How to evaluate an agent beyond a demo: task success, tool reliability, safety, cost and the guardrails that stop runaway behavior.</p>
+          <span class="post-meta">2026-08-11 · 4 min read</span>
+        </a><a class="post-card" href="offline-first-mobile-architecture.html" data-cat="mobile" data-search="designing offline-first mobile apps how to design mobile apps that work without a network, sync safely and do not lose user data. mobile">
+          <span class="post-cat">Mobile</span>
+          <h3>Designing Offline-First Mobile Apps</h3>
+          <p>How to design mobile apps that work without a network, sync safely and do not lose user data.</p>
+          <span class="post-meta">2026-08-03 · 4 min read</span>
+        </a><a class="post-card" href="flutter-performance-low-end-android.html" data-cat="mobile" data-search="flutter performance on low-end android practical flutter performance work for 1–2 gb android devices: startup, lists, images, rebuilds and release profiling. mobile">
+          <span class="post-cat">Mobile</span>
+          <h3>Flutter Performance on Low-End Android</h3>
+          <p>Practical Flutter performance work for 1–2 GB Android devices: startup, lists, images, rebuilds and release profiling.</p>
+          <span class="post-meta">2026-07-26 · 4 min read</span>
+        </a><a class="post-card" href="from-idea-to-play-store-release-checklist.html" data-cat="engineering" data-search="from idea to play store: a release checklist the technical, security and store steps i run before an android release — including the ones that cause rejections. engineering">
+          <span class="post-cat">Engineering</span>
+          <h3>From Idea to Play Store: A Release Checklist</h3>
+          <p>The technical, security and store steps I run before an Android release — including the ones that cause rejections.</p>
+          <span class="post-meta">2026-07-18 · 4 min read</span>
+        </a><a class="post-card" href="rag-in-production-without-the-hype.html" data-cat="ai" data-search="rag in production, without the hype what actually matters when retrieval has to work for real users — chunking, evals, guardrails and cost. ai">
+          <span class="post-cat">AI</span>
+          <h3>RAG in Production, Without the Hype</h3>
+          <p>What actually matters when retrieval has to work for real users — chunking, evals, guardrails and cost.</p>
+          <span class="post-meta">2026-07-10 · 4 min read</span>
+        </a><a class="post-card" href="shipping-ai-mobile-apps-end-to-end.html" data-cat="ai" data-search="shipping an ai mobile app end-to-end the full pipeline from idea to google play: scoping, the ai layer, flutter delivery and store review. ai">
+          <span class="post-cat">AI</span>
+          <h3>Shipping an AI Mobile App End-to-End</h3>
+          <p>The full pipeline from idea to Google Play: scoping, the AI layer, Flutter delivery and store review.</p>
+          <span class="post-meta">2026-07-02 · 4 min read</span>
+        </a><a class="post-card" href="wireguard-vpn-to-google-play.html" data-cat="security" data-search="shipping a wireguard vpn to google play native tunneling, the vpn service declaration, data-safety forms and the security details behind a consumer vpn release. security">
+          <span class="post-cat">Security</span>
+          <h3>Shipping a WireGuard VPN to Google Play</h3>
+          <p>Native tunneling, the VPN service declaration, data-safety forms and the security details behind a consumer VPN release.</p>
+          <span class="post-meta">2026-06-24 · 4 min read</span>
+        </a><a class="post-card" href="on-device-ai-agents-tool-calling.html" data-cat="ai" data-search="on-device ai agents with llm tool-calling designing reliable agents that automate real phone and desktop workflows — with permissions, budgets and human confirmation. ai">
+          <span class="post-cat">AI</span>
+          <h3>On-Device AI Agents with LLM Tool-Calling</h3>
+          <p>Designing reliable agents that automate real phone and desktop workflows — with permissions, budgets and human confirmation.</p>
+          <span class="post-meta">2026-06-16 · 4 min read</span>
+        </a></div>
     </div>
-  </main>
+    <script>
+    (function(){
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.post-card'));
+      var filters = Array.prototype.slice.call(document.querySelectorAll('.blog-filters .filter'));
+      var search = document.getElementById('blogSearch');
+      var active = 'all';
+      function apply(){
+        var q = (search.value || '').toLowerCase();
+        cards.forEach(function(c){
+          var cat = c.getAttribute('data-cat') || '';
+          var hay = c.getAttribute('data-search') || '';
+          var show = (q ? true : (active === 'all' || cat === active)) && (!q || hay.indexOf(q) !== -1);
+          c.classList.toggle('hidden', !show);
+        });
+      }
+      filters.forEach(function(b){
+        b.addEventListener('click', function(){
+          filters.forEach(function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          active = b.getAttribute('data-filter');
+          apply();
+        });
+      });
+      search.addEventListener('input', apply);
+    })();
+    </script>
 
+  </main>
+  
   <footer class="footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -101,31 +231,33 @@
           <span class="brand-mark">ZA</span>
           <span class="brand-text">Zubair Alam</span>
         </a>
-        <p>AI Software Engineer · building and shipping AI products from Bangladesh to the world.</p>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
-        <a href="../index.html#apps">Apps &amp; builds</a>
         <a href="../index.html#work">Selected work</a>
-        <a href="../index.html#writing">Writing</a>
-        <a href="index.html">Blog</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
       </div>
       <div class="footer-col">
         <h4>Elsewhere</h4>
         <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
         <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
       </div>
     </div>
     <div class="footer-bottom">
       <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
-      <p class="built">AI Software Engineer · <a href="https://codexzubair.com">codexzubair.com</a></p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
     </div>
   </footer>
 
   <button class="to-top" aria-label="Back to top" hidden>↑</button>
-
   <script src="../main.js"></script>
+
 </body>
 </html>

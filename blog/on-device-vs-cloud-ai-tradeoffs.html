@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On-Device vs Cloud AI: Latency, Privacy and Cost — Zubair Alam</title>
+  <meta name="description" content="A practical way to choose between on-device and cloud inference for mobile AI features, including the security and privacy trade-offs." />
+  <meta name="keywords" content="On-Device AI, Mobile AI, Privacy, Architecture, AI Security, Cybersecurity, AI" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="On-Device vs Cloud AI: Latency, Privacy and Cost — Zubair Alam" />
+  <meta property="og:description" content="A practical way to choose between on-device and cloud inference for mobile AI features, including the security and privacy trade-offs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/on-device-vs-cloud-ai-tradeoffs.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="On-Device vs Cloud AI: Latency, Privacy and Cost — Zubair Alam" />
+  <meta name="twitter:description" content="A practical way to choose between on-device and cloud inference for mobile AI features, including the security and privacy trade-offs." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/on-device-vs-cloud-ai-tradeoffs.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "On-Device vs Cloud AI: Latency, Privacy and Cost",
+    "description": "A practical way to choose between on-device and cloud inference for mobile AI features, including the security and privacy trade-offs.",
+    "datePublished": "2026-08-19",
+    "dateModified": "2026-08-19",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/on-device-vs-cloud-ai-tradeoffs.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "On-Device AI, Mobile AI, Privacy, Architecture",
+    "articleSection": "AI"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>On-Device vs Cloud AI: Latency, Privacy and Cost</nav>
+      <div class="article-head">
+        <span class="kicker">AI</span>
+        <h1>On-Device vs Cloud AI: Latency, Privacy and Cost</h1>
+        <p class="article-meta"><span>2026-08-19</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Mobile AI features often start in the cloud because it is easy: call an API, get a response. As usage grows, latency, cost and privacy push teams toward on-device inference. The right answer depends on the feature, the device and the data.</p>
+<h2 id="when-cloud-inference-wins">When cloud inference wins</h2>
+<ul><li>The model is large and changes frequently.</li><li>You need the best quality and can tolerate latency.</li><li>The device is low-end or the feature is not used often.</li><li>You need centralized logging, evaluation and updates.</li><li>The data is not sensitive, or the user has consented to cloud processing.</li></ul>
+<p>Cloud gives you control over the model version, easier evaluation and no device compatibility matrix.</p>
+<h2 id="when-on-device-wins">When on-device wins</h2>
+<ul><li>Latency matters and the feature must feel instant.</li><li>The data is sensitive and should not leave the device.</li><li>The app must work offline.</li><li>Usage is high and per-call costs are a problem.</li><li>The model is small enough and the device has the compute.</li></ul>
+<p>On-device inference also reduces the blast radius of a server compromise, but it shifts risk to the device and the model distribution.</p>
+<h2 id="the-middle-ground">The middle ground</h2>
+<p>Hybrid designs are common:</p>
+<ul><li>On-device for classification, routing and simple generation.</li><li>Cloud for complex reasoning or long context.</li><li>On-device pre-processing and redaction before sending data to the cloud.</li><li>Cloud fallback when the device cannot run the model.</li></ul>
+<p>A router can choose based on device capability, network, data sensitivity and task complexity.</p>
+<h2 id="security-and-privacy">Security and privacy</h2>
+<p>On-device:</p>
+<ul><li>Data stays local, but a compromised device can still read it.</li><li>Model extraction is possible; do not treat the model as a secret if the feature depends on it.</li><li>Updates must be signed and verified.</li><li>Local storage of prompts and outputs needs encryption and retention rules.</li></ul>
+<p>Cloud:</p>
+<ul><li>Data leaves the device; minimize and redact.</li><li>Provider retention and training policies matter.</li><li>Prompt injection and data exfiltration are server-side risks.</li><li>Access control and audit logging are essential.</li></ul>
+<h2 id="cost-model">Cost model</h2>
+<p>Estimate:</p>
+<ul><li>cloud: tokens × price × volume + egress + retries;</li><li>on-device: model size, memory, battery, download size, update cost and device coverage.</li></ul>
+<p>A feature that is cheap at 1,000 users can be expensive at 100,000. Conversely, an on-device model that drains battery or bloats the APK can hurt retention.</p>
+<h2 id="evaluation">Evaluation</h2>
+<p>Test on real devices, including low-end Android. Measure latency, memory, battery and accuracy. Have a fallback for devices that cannot run the model. Monitor quality after updates.</p>
+<h2 id="checklist">Checklist</h2>
+<ul><li>The feature's latency, privacy and cost requirements are explicit.</li><li>Device coverage and minimum specs are known.</li><li>Sensitive data is minimized or kept on-device.</li><li>Model updates are signed and verified.</li><li>A fallback path exists.</li><li>Quality is evaluated on real devices.</li><li>Cost is modeled at expected scale.</li><li>Privacy policy matches the actual data flow.</li></ul>
+          </div>
+          <ul class="article-tags"><li>On-Device AI</li><li>Mobile AI</li><li>Privacy</li><li>Architecture</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="evaluating-llm-agents-guardrails.html"><span>AI</span><strong>Evaluating LLM Agents: Tests, Budgets and Guardrails</strong></a><a class="related-card" href="rag-in-production-without-the-hype.html"><span>AI</span><strong>RAG in Production, Without the Hype</strong></a><a class="related-card" href="shipping-ai-mobile-apps-end-to-end.html"><span>AI</span><strong>Shipping an AI Mobile App End-to-End</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#when-cloud-inference-wins">When cloud inference wins</a></li><li><a href="#when-on-device-wins">When on-device wins</a></li><li><a href="#the-middle-ground">The middle ground</a></li><li><a href="#security-and-privacy">Security and privacy</a></li><li><a href="#cost-model">Cost model</a></li><li><a href="#evaluation">Evaluation</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

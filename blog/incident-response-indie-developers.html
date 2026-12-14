@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident Response for Indie App Developers — Zubair Alam</title>
+  <meta name="description" content="A small-team incident response plan you can actually run: contain, rotate, assess, communicate and learn." />
+  <meta name="keywords" content="Incident Response, Security, Operations, Privacy, AI Security, Cybersecurity, Cybersecurity" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Incident Response for Indie App Developers — Zubair Alam" />
+  <meta property="og:description" content="A small-team incident response plan you can actually run: contain, rotate, assess, communicate and learn." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/incident-response-indie-developers.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Incident Response for Indie App Developers — Zubair Alam" />
+  <meta name="twitter:description" content="A small-team incident response plan you can actually run: contain, rotate, assess, communicate and learn." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/incident-response-indie-developers.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Incident Response for Indie App Developers",
+    "description": "A small-team incident response plan you can actually run: contain, rotate, assess, communicate and learn.",
+    "datePublished": "2026-09-12",
+    "dateModified": "2026-09-12",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/incident-response-indie-developers.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Incident Response, Security, Operations, Privacy",
+    "articleSection": "Cybersecurity"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Incident Response for Indie App Developers</nav>
+      <div class="article-head">
+        <span class="kicker">Cybersecurity</span>
+        <h1>Incident Response for Indie App Developers</h1>
+        <p class="article-meta"><span>2026-09-12</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Most security advice assumes a security team, a legal department and a 24/7 on-call rotation. Indie developers have none of that. A practical incident response plan still matters, and it can fit on one page.</p>
+<h2 id="the-first-hour">The first hour</h2>
+<ol><li><strong>Stop the bleeding.</strong> Revoke exposed keys, disable the vulnerable endpoint, roll back the release or block the attacker's access.</li><li><strong>Preserve evidence.</strong> Do not wipe logs or rebuild servers before capturing what you need. Export relevant logs and database records.</li><li><strong>Write a timeline.</strong> Record what happened, when you noticed and what you changed.</li><li><strong>Tell someone.</strong> If user data is involved, identify who needs to know and what the legal or platform obligations are.</li></ol>
+<h2 id="contain">Contain</h2>
+<ul><li>Rotate credentials and tokens that may be exposed.</li><li>Disable affected features or endpoints.</li><li>Revoke sessions if account takeover is possible.</li><li>Isolate compromised infrastructure.</li><li>If a signing key is compromised, follow the store's process immediately.</li></ul>
+<p>Containment first, root cause later. You can investigate while the system is safe.</p>
+<h2 id="assess">Assess</h2>
+<p>Answer these questions:</p>
+<ul><li>What data was accessed, changed or exfiltrated?</li><li>Which users and tenants are affected?</li><li>How long was the exposure?</li><li>Was the attacker still active?</li><li>Are there regulatory or platform notification requirements?</li></ul>
+<p>Do not guess. If you cannot determine the scope, say so and explain what you are doing to find out.</p>
+<h2 id="communicate">Communicate</h2>
+<p>Keep messages factual and free of speculation. For users, explain what happened, what data was involved, what you did and what they should do. For platforms, follow the required disclosure process. For regulators, follow the applicable law; get advice if needed.</p>
+<p>Do not hide an incident to protect reputation. A clear, honest response usually limits damage.</p>
+<h2 id="fix-and-learn">Fix and learn</h2>
+<ul><li>Fix the root cause, not just the symptom.</li><li>Add a detection or prevention control.</li><li>Update dependencies and secrets.</li><li>Add tests for the failure mode.</li><li>Write a short post-incident note with the timeline, impact and follow-ups.</li></ul>
+<p>For a small team, a blameless note is more useful than a formal report. The goal is to make the next incident less likely and less damaging.</p>
+<h2 id="a-one-page-plan">A one-page plan</h2>
+<ul><li><strong>Contacts:</strong> who to call, including a lawyer or advisor if needed.</li><li><strong>Access:</strong> where logs, secrets and infrastructure credentials live.</li><li><strong>Rotate:</strong> list of keys and tokens and how to rotate each.</li><li><strong>Notify:</strong> platform contacts, user communication template, regulatory notes.</li><li><strong>Recover:</strong> backups, rollback steps and verification.</li><li><strong>Review:</strong> post-incident checklist.</li></ul>
+<p>Keep it offline and accessible when your normal tools are down.</p>
+<h2 id="checklist">Checklist</h2>
+<ul><li>Credential rotation list exists.</li><li>Logs are retained long enough to investigate.</li><li>Backups are tested.</li><li>Platform notification contacts are known.</li><li>User communication template exists.</li><li>A signing-key compromise plan exists.</li><li>Post-incident review is written after every incident.</li></ul>
+          </div>
+          <ul class="article-tags"><li>Incident Response</li><li>Security</li><li>Operations</li><li>Privacy</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-in-production-ai-apps.html"><span>Cybersecurity</span><strong>Prompt Injection in Production AI Apps</strong></a><a class="related-card" href="api-security-hmac-webhooks.html"><span>Cybersecurity</span><strong>API Security for AI Products</strong></a><a class="related-card" href="secrets-management-solo-developers.html"><span>Cybersecurity</span><strong>Secrets Management for Solo Developers</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#the-first-hour">The first hour</a></li><li><a href="#contain">Contain</a></li><li><a href="#assess">Assess</a></li><li><a href="#communicate">Communicate</a></li><li><a href="#fix-and-learn">Fix and learn</a></li><li><a href="#a-one-page-plan">A one-page plan</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

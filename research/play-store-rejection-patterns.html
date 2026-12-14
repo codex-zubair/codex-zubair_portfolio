@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Store Rejection Patterns — Zubair Alam</title>
+  <meta name="description" content="Common Google Play rejection patterns I see across app releases, and the fixes that prevent them." />
+  <meta name="keywords" content="Google Play, App Publishing, Policy, Android, AI Security, Cybersecurity, Research" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Play Store Rejection Patterns — Zubair Alam" />
+  <meta property="og:description" content="Common Google Play rejection patterns I see across app releases, and the fixes that prevent them." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/research/play-store-rejection-patterns.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Play Store Rejection Patterns — Zubair Alam" />
+  <meta name="twitter:description" content="Common Google Play rejection patterns I see across app releases, and the fixes that prevent them." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/research/play-store-rejection-patterns.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Play Store Rejection Patterns",
+    "description": "Common Google Play rejection patterns I see across app releases, and the fixes that prevent them.",
+    "datePublished": "2026-09-22",
+    "dateModified": "2026-09-22",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/research/play-store-rejection-patterns.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Google Play, App Publishing, Policy, Android",
+    "articleSection": "Research"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="index.html" class="active">Research</a>
+      <a href="../blog/">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Research</a><span>/</span>Play Store Rejection Patterns</nav>
+      <div class="article-head">
+        <span class="kicker">Research</span>
+        <h1>Play Store Rejection Patterns</h1>
+        <p class="article-meta"><span>2026-09-22</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Most Play Store rejections are avoidable. They cluster around a small set of issues: policy mismatch, broken functionality, permissions, account access and data safety. This note is a pattern list for pre-submission review.</p>
+<h2 id="pattern-1-privacy-policy-problems">Pattern 1 — Privacy policy problems</h2>
+<ul><li>Missing, unreachable or generic policy.</li><li>Policy does not cover the actual data collected.</li><li>No account deletion path when accounts exist.</li></ul>
+<p>Fix: publish a specific policy, link it in the store listing and in-app, and implement deletion.</p>
+<h2 id="pattern-2-data-safety-mismatch">Pattern 2 — Data safety mismatch</h2>
+<ul><li>SDK collects data not declared.</li><li>Data shared with third parties not disclosed.</li><li>Encryption and deletion answers do not match behavior.</li></ul>
+<p>Fix: audit SDKs, map data flows and update the form after every dependency change.</p>
+<h2 id="pattern-3-permission-justification">Pattern 3 — Permission justification</h2>
+<ul><li>Broad permissions not core to the app.</li><li>Accessibility or notification access without a clear use case.</li><li><code>QUERY_ALL_PACKAGES</code> without justification.</li></ul>
+<p>Fix: use narrow APIs, request just in time, and document the core function.</p>
+<h2 id="pattern-4-broken-or-misleading-functionality">Pattern 4 — Broken or misleading functionality</h2>
+<ul><li>Crashes on a clean install.</li><li>Placeholder screens or dead buttons.</li><li>Features described but not present.</li><li>Login required without test credentials.</li></ul>
+<p>Fix: test the store build on a clean device and provide reviewer access.</p>
+<h2 id="pattern-5-ads-and-monetization">Pattern 5 — Ads and monetization</h2>
+<ul><li>Deceptive ads or unexpected full-screen ads.</li><li>Ads that interfere with app use.</li><li>Subscription terms unclear.</li></ul>
+<p>Fix: follow ads policy, disclose pricing and provide cancellation.</p>
+<h2 id="pattern-6-sensitive-categories">Pattern 6 — Sensitive categories</h2>
+<ul><li>VPN, health, finance and children's apps have extra requirements.</li><li>Misdeclared target audience.</li><li>Missing declarations for sensitive permissions.</li></ul>
+<p>Fix: read the policy for the category before building the listing.</p>
+<h2 id="pattern-7-target-api-and-technical-requirements">Pattern 7 — Target API and technical requirements</h2>
+<ul><li>Target SDK too low.</li><li>Missing 64-bit support.</li><li>Unsupported billing library.</li></ul>
+<p>Fix: track the annual target API requirement and test the AAB.</p>
+<h2 id="pre-submission-checklist">Pre-submission checklist</h2>
+<ul><li>Clean install and upgrade tested.</li><li>Privacy policy live and specific.</li><li>Data safety form matches behavior.</li><li>Permissions justified and minimal.</li><li>Reviewer access provided.</li><li>Ads and subscriptions compliant.</li><li>Target SDK current.</li><li>Store listing screenshots match the app.</li></ul>
+<h2 id="takeaway">Takeaway</h2>
+<p>Rejections are usually a documentation or quality gap, not bad luck. Build the policy and data-safety work into the release process, not the resubmission.</p>
+          </div>
+          <ul class="article-tags"><li>Google Play</li><li>App Publishing</li><li>Policy</li><li>Android</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-benchmark-notes.html"><span>Research</span><strong>Prompt Injection Benchmark Notes</strong></a><a class="related-card" href="llm-tool-calling-reliability.html"><span>Research</span><strong>LLM Tool-Calling Reliability</strong></a><a class="related-card" href="android-vpn-telemetry-review.html"><span>Research</span><strong>Android VPN Telemetry Review</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#pattern-1-privacy-policy-problems">Pattern 1 — Privacy policy problems</a></li><li><a href="#pattern-2-data-safety-mismatch">Pattern 2 — Data safety mismatch</a></li><li><a href="#pattern-3-permission-justification">Pattern 3 — Permission justification</a></li><li><a href="#pattern-4-broken-or-misleading-functionality">Pattern 4 — Broken or misleading functionality</a></li><li><a href="#pattern-5-ads-and-monetization">Pattern 5 — Ads and monetization</a></li><li><a href="#pattern-6-sensitive-categories">Pattern 6 — Sensitive categories</a></li><li><a href="#pattern-7-target-api-and-technical-requirements">Pattern 7 — Target API and technical requirements</a></li><li><a href="#pre-submission-checklist">Pre-submission checklist</a></li><li><a href="#takeaway">Takeaway</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

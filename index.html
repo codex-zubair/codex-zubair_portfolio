@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zubair Alam — AI Software Engineer &amp; Founder of Ryza Dev</title>
-  <meta name="description" content="Zubair Alam — AI Software Engineer and founder of Ryza Dev. 40+ products shipped through Ryza Dev and Shadow Ltd — AI mobile apps, web platforms, VPNs and autonomous systems, from first line of code to Google Play &amp; App Store." />
-  <meta name="keywords" content="Zubair Alam, AI Software Engineer, AI Engineer, Ryza Dev, Shadow Ltd, Flutter, Kotlin, Python, Next.js, NestJS, Machine Learning, LLM, RAG, App Publishing, VPN, Bangladesh" />
+  <title>Zubair Alam — AI Software Engineer &amp; Cybersecurity Specialist</title>
+  <meta name="description" content="Zubair Alam — AI Software Engineer and Cybersecurity Specialist. I build and secure AI-powered mobile apps, web platforms, VPNs and autonomous systems. 40+ products shipped through Ryza Dev and Shadow Ltd." />
+  <meta name="keywords" content="Zubair Alam, AI Software Engineer, Cybersecurity Specialist, AI Security, Application Security, LLM Security, Flutter, Kotlin, Python, Next.js, VPN, WireGuard, App Hardening, Bangladesh" />
   <meta name="author" content="Zubair Alam" />
-  <meta property="og:title" content="Zubair Alam — AI Software Engineer &amp; Founder of Ryza Dev" />
-  <meta property="og:description" content="I build and ship AI-powered products — mobile, web, VPNs, autonomous systems and automation. 40+ products shipped through Ryza Dev and Shadow Ltd." />
+  <meta property="og:title" content="Zubair Alam — AI Software Engineer &amp; Cybersecurity Specialist" />
+  <meta property="og:description" content="I build AI products that ship — and secure them. AI engineering, app security, mobile and full-stack products. 40+ shipped through Ryza Dev and Shadow Ltd." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://codexzubair.com" />
   <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Zubair Alam — AI Software Engineer" />
+  <meta property="og:image:alt" content="Zubair Alam — AI Software Engineer and Cybersecurity Specialist" />
   <meta property="og:site_name" content="Zubair Alam" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Zubair Alam — AI Software Engineer" />
-  <meta name="twitter:description" content="I build and ship AI-powered mobile, web and autonomous products — from idea to Google Play &amp; App Store. Founder of Ryza Dev." />
+  <meta name="twitter:title" content="Zubair Alam — AI Software Engineer &amp; Cybersecurity Specialist" />
+  <meta name="twitter:description" content="I build AI products that ship — and secure them. AI engineering, app security, mobile and full-stack products." />
   <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#08090a" />
   <link rel="canonical" href="https://codexzubair.com" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -28,7 +28,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
@@ -36,13 +36,13 @@
     "@type": "Person",
     "name": "Zubair Alam",
     "alternateName": "codex-zubair",
-    "jobTitle": "AI Software Engineer",
+    "jobTitle": "AI Software Engineer & Cybersecurity Specialist",
     "worksFor": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
     "url": "https://codexzubair.com",
     "image": "https://codexzubair.com/assets/profile.jpg",
     "email": "hello@codexzubair.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Bogura / Dhaka", "addressCountry": "Bangladesh" },
-    "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Large Language Models", "RAG", "Flutter", "Kotlin", "Python", "TypeScript", "Next.js", "NestJS", "Computer Vision", "App Publishing", "WireGuard", "Embedded Systems"],
+    "knowsAbout": ["Artificial Intelligence", "Cybersecurity", "Application Security", "LLM Security", "Prompt Injection", "RAG", "Threat Modeling", "Flutter", "Kotlin", "Python", "TypeScript", "Next.js", "WireGuard", "Cloud Security", "App Publishing"],
     "sameAs": [
       "https://github.com/codex-zubair",
       "https://www.linkedin.com/in/codex-zubair/",
@@ -53,7 +53,20 @@
   </script>
 </head>
 <body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-mark">ZA</span>
+      <span class="preloader-bar"><i></i></span>
+    </div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
   <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-a"></span>
+    <span class="aurora-b"></span>
+    <span class="aurora-c"></span>
+  </div>
 
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Zubair Alam — home">
@@ -63,11 +76,12 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#apps">Apps</a>
-      <a href="#about">About</a>
+      <a href="#expertise">Security</a>
+      <a href="#research">Research</a>
       <a href="#writing">Writing</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">About</a>
     </nav>
-    <a class="nav-cta" href="#contact">Start a project</a>
+    <a class="nav-cta" href="#contact">Hire me</a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -77,304 +91,376 @@
     <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="hero-inner">
-        <p class="eyebrow">AI Software Engineer · Founder of Ryza Dev</p>
-        <h1>I build AI products that <span class="grad">actually ship</span>.</h1>
-        <p class="lead">
-          40+ products shipped through <strong>Ryza Dev</strong> and <strong>Shadow Ltd</strong> —
-          AI mobile apps, web platforms, VPNs and autonomous systems. From first line of code
-          to Google Play and the App Store.
-        </p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#work">View selected work</a>
-          <a class="btn btn-link" href="#contact">Start a project <span aria-hidden="true">→</span></a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Open for collaborations</p>
+          <h1>
+            <span class="line"><span class="solid">AI products</span></span>
+            <span class="line"><span class="solid">that</span> <span class="accent-text">ship.</span></span>
+            <span class="line"><span class="outline">Systems that</span></span>
+            <span class="line"><span class="outline">stay secure.</span></span>
+          </h1>
+          <p class="lead">
+            I'm <strong>Zubair Alam</strong> — an AI Software Engineer &amp; Cybersecurity Specialist.
+            I design, build and secure AI-powered mobile apps, web platforms, VPNs and autonomous
+            systems — from first line of code to Google Play.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#work">Explore my work</a>
+            <a class="btn btn-ghost" href="#contact">Start a project</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-avatars" aria-hidden="true">
+              <span>RD</span><span>SL</span><span>AF</span><span>MT</span><span class="plus">+</span>
+            </div>
+            <div class="trust-copy">
+              <span class="stars">★★★★★</span>
+              <span>5.0 client rating · 40+ products shipped with Ryza Dev &amp; Shadow Ltd</span>
+            </div>
+          </div>
         </div>
 
-        <div class="hero-portrait">
-          <picture>
-            <source srcset="assets/profile-560.webp 560w, assets/profile.webp 900w" sizes="(max-width: 700px) 86vw, 520px" type="image/webp" />
-            <source srcset="assets/profile-560.jpg 560w, assets/profile.jpg 900w" sizes="(max-width: 700px) 86vw, 520px" type="image/jpeg" />
-            <img src="assets/profile.jpg" alt="Portrait of Zubair Alam, AI Software Engineer" width="900" height="900" fetchpriority="high" />
-          </picture>
-          <div class="float-card float-top">
-            <span class="float-label">Shipped</span>
-            <span class="float-value">40+ products</span>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="globe">
+            <svg viewBox="0 0 520 520" role="presentation">
+              <circle class="globe-ring" cx="260" cy="260" r="210" />
+              <circle class="globe-ring dashed" cx="260" cy="260" r="178" />
+              <ellipse class="globe-line g1" cx="260" cy="260" rx="210" ry="70" />
+              <ellipse class="globe-line g2" cx="260" cy="260" rx="210" ry="140" />
+              <ellipse class="globe-line g3" cx="260" cy="260" rx="70" ry="210" />
+              <ellipse class="globe-line g4" cx="260" cy="260" rx="140" ry="210" />
+              <circle class="globe-dot" cx="260" cy="50" r="4" />
+              <circle class="globe-dot" cx="430" cy="330" r="3" />
+              <circle class="globe-dot" cx="110" cy="380" r="3" />
+            </svg>
+            <div class="globe-core"><span class="globe-monogram">ZA</span></div>
           </div>
-          <div class="float-card float-bottom">
-            <span class="float-label">Studio</span>
-            <span class="float-value">Ryza Dev · Shadow Ltd</span>
+          <div class="hero-card">
+            <span class="hero-card-label">Let's work together</span>
+            <p>Tell me about your idea or security review.</p>
+            <a class="btn btn-primary btn-sm" href="#contact">Let's chat</a>
+          </div>
+          <div class="hero-social">
+            <a href="https://github.com/codex-zubair" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+            <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>
+            <a href="mailto:hello@codexzubair.com" aria-label="Email">@</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= TRUST STRIP ================= -->
-    <section class="trust-strip" aria-label="Work delivered with">
-      <p>Work delivered with</p>
-      <ul>
-        <li>Ryza Dev</li>
-        <li>Shadow Ltd</li>
-        <li>AFLY Cloud LLC</li>
-        <li>Mahaz Traders</li>
-        <li>Air Force R&amp;D</li>
-      </ul>
-    </section>
+    <!-- ================= TICKER ================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>AI Engineering</span><i></i><span>Cybersecurity</span><i></i><span>Mobile Apps</span><i></i>
+        <span>VPN &amp; WireGuard</span><i></i><span>LLM Security</span><i></i><span>App Hardening</span><i></i>
+        <span>Cloud &amp; DevOps</span><i></i><span>RAG</span><i></i>
+        <span>AI Engineering</span><i></i><span>Cybersecurity</span><i></i><span>Mobile Apps</span><i></i>
+        <span>VPN &amp; WireGuard</span><i></i><span>LLM Security</span><i></i><span>App Hardening</span><i></i>
+        <span>Cloud &amp; DevOps</span><i></i><span>RAG</span><i></i>
+      </div>
+    </div>
 
     <!-- ================= STATS ================= -->
     <section class="stats-band" aria-label="Key numbers">
       <div class="stats">
-        <div class="stat"><span class="stat-num" data-count="40" data-suffix="+">40+</span><span class="stat-label">Products shipped</span></div>
-        <div class="stat"><span class="stat-num" data-count="5" data-suffix=".0★">5.0★</span><span class="stat-label">Client rating</span></div>
-        <div class="stat"><span class="stat-num" data-count="160" data-suffix="+">160+</span><span class="stat-label">Repositories</span></div>
-        <div class="stat"><span class="stat-num" data-count="16" data-suffix="">16</span><span class="stat-label">Apps &amp; builds</span></div>
+        <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Products shipped</span></div>
+        <div class="stat"><span class="stat-num">5.0</span><span class="stat-label">Client rating</span></div>
+        <div class="stat"><span class="stat-num">160+</span><span class="stat-label">Repositories</span></div>
+        <div class="stat"><span class="stat-num">16</span><span class="stat-label">Apps &amp; builds</span></div>
       </div>
     </section>
 
-    <!-- ================= SELECTED WORK ================= -->
+    <!-- ================= WORK ================= -->
     <section id="work" class="section work">
       <div class="section-head">
-        <p class="kicker">Selected work</p>
-        <h2 class="section-title">Products built to ship.</h2>
-        <p class="section-sub">A few of the products and systems I've taken from idea to release.</p>
+        <div>
+          <p class="kicker">Selected work</p>
+          <h2 class="section-title">Products built to ship.</h2>
+          <p class="section-sub">AI, security and mobile systems taken from idea to release.</p>
+        </div>
+        <a class="link-arrow" href="#contact">Start a project <span aria-hidden="true">→</span></a>
       </div>
 
-      <article class="feature">
-        <div class="feature-copy">
-          <span class="tag">Product · Security</span>
-          <h3>Zerova / Zystra VPN</h3>
-          <p>
-            A cross-platform Flutter VPN client with a WireGuard core, native tunnel management,
-            multi-region server selection and a complete privacy &amp; rebrand lifecycle — designed,
-            built, signed and shipped to Google Play.
-          </p>
-          <ul class="checklist">
-            <li>WireGuard tunnel + native Android VPN service</li>
-            <li>Latency-aware server selection</li>
-            <li>Kill-switch, session stats &amp; restore-on-restart</li>
-            <li>Store listing, data-safety forms and review survival</li>
-          </ul>
-          <div class="feature-actions">
-            <a class="btn btn-primary" href="projects/zerova-zystra-vpn.html">Read the case study</a>
-          </div>
-        </div>
-        <div class="feature-media">
-          <figure class="phone phone-back">
-            <img src="assets/shots/zystra-servers.jpg" alt="Zystra VPN server selection screen" width="540" height="1106" loading="lazy" />
-          </figure>
-          <figure class="phone phone-front">
-            <img src="assets/shots/zystra-connected.jpg" alt="Zystra VPN connected screen" width="540" height="1106" loading="lazy" />
-          </figure>
-          <figure class="phone phone-side">
-            <img src="assets/shots/zystra-home.jpg" alt="Zystra VPN home screen" width="540" height="1106" loading="lazy" />
-          </figure>
-        </div>
-      </article>
+      <div class="work-filters" role="group" aria-label="Filter work">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="ai">AI</button>
+        <button class="filter" data-filter="security">Security</button>
+        <button class="filter" data-filter="mobile">Mobile</button>
+        <button class="filter" data-filter="web">Web</button>
+      </div>
 
-      <article class="feature reverse">
-        <div class="feature-copy">
-          <span class="tag">Product · Privacy</span>
-          <h3>Best Temp Mail</h3>
-          <p>
-            A disposable email platform with a real-time Android inbox over WebSocket, QR sync
-            to the web and a public developer API with SDKs and webhooks.
-          </p>
-          <ul class="checklist">
-            <li>Instant OTP delivery and push notifications</li>
-            <li>QR inbox sync between app and web</li>
-            <li>Developer API, webhooks and HMAC signing</li>
-          </ul>
-          <div class="feature-actions">
-            <a class="btn btn-primary" href="projects/best-temp-mail.html">Read the case study</a>
+      <div class="work-grid">
+        <article class="work-card wide" data-cat="security mobile">
+          <div class="work-visual">
+            <div class="work-phones">
+              <img src="assets/shots/zystra-servers.jpg" alt="Zystra VPN server selection screen" class="p1" width="540" height="1106" loading="lazy" />
+              <img src="assets/shots/zystra-connected.jpg" alt="Zystra VPN connected screen" class="p2" width="540" height="1106" loading="lazy" />
+              <img src="assets/shots/zystra-home.jpg" alt="Zystra VPN home screen" class="p3" width="540" height="1106" loading="lazy" />
+            </div>
           </div>
-        </div>
-        <div class="feature-media shots">
-          <img src="assets/shots/besttempmail-delivery.jpg" alt="Best Temp Mail delivery screen" width="540" height="960" loading="lazy" />
-          <img src="assets/shots/besttempmail-mailboxes.jpg" alt="Best Temp Mail inboxes screen" width="540" height="960" loading="lazy" />
-        </div>
-      </article>
+          <div class="work-copy">
+            <span class="work-tag">Product · Security</span>
+            <h3>Zerova / Zystra VPN</h3>
+            <p>A cross-platform Flutter VPN client with a WireGuard core, native tunnel management, multi-region server selection and a complete privacy &amp; rebrand lifecycle — built, signed and shipped to Google Play.</p>
+            <ul class="work-tags"><li>Flutter</li><li>WireGuard</li><li>Kotlin</li><li>Android</li></ul>
+            <a class="work-link" href="projects/zerova-zystra-vpn.html">Read the case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
 
-      <article class="feature">
-        <div class="feature-copy">
-          <span class="tag">Product · Finance</span>
-          <h3>SafeSpend</h3>
-          <p>
-            A daily-limit money manager that answers one question in under two seconds:
-            how much can I safely spend today? Offline, no login, built for low-end Android phones.
-          </p>
-          <ul class="checklist">
-            <li>Safe daily spend calculated from wallet balances</li>
-            <li>Risk fund and append-only ledger</li>
-            <li>No account, no ads, no network required</li>
-          </ul>
-          <div class="feature-actions">
-            <a class="btn btn-ghost" href="#contact">Ask about SafeSpend</a>
+        <article class="work-card" data-cat="ai web security">
+          <div class="work-visual">
+            <div class="work-shots">
+              <img src="assets/shots/besttempmail-delivery.jpg" alt="Best Temp Mail delivery screen" width="540" height="960" loading="lazy" />
+              <img src="assets/shots/besttempmail-mailboxes.jpg" alt="Best Temp Mail inboxes screen" width="540" height="960" loading="lazy" />
+            </div>
           </div>
-        </div>
-        <div class="feature-media shots">
-          <img src="assets/shots/safespend-safe-to-spend.jpg" alt="SafeSpend safe-to-spend screen" width="540" height="960" loading="lazy" />
-          <img src="assets/shots/safespend-risk-fund.jpg" alt="SafeSpend risk fund screen" width="540" height="960" loading="lazy" />
-        </div>
-      </article>
+          <div class="work-copy">
+            <span class="work-tag">Product · Privacy</span>
+            <h3>Best Temp Mail</h3>
+            <p>Disposable email platform with real-time Android inbox over WebSocket, QR sync to the web and a public developer API with SDKs and webhooks.</p>
+            <ul class="work-tags"><li>Kotlin</li><li>Next.js</li><li>WebSocket</li></ul>
+            <a class="work-link" href="projects/best-temp-mail.html">Read the case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
 
-      <article class="feature feature-dark">
-        <div class="feature-copy">
-          <span class="tag">Agent · Automation</span>
-          <h3>AI Agent Runtime</h3>
-          <p>
-            A private agent harness with a plan → act → observe loop, sandboxed tools,
-            browser-driven model transport and portable session checkpoints.
-          </p>
-          <ul class="checklist">
-            <li>Step budgets, quotas and checkpoints</li>
-            <li>Sandboxed file, shell and browser tools</li>
-            <li>Swappable model and transport layers</li>
-          </ul>
-          <div class="feature-actions">
-            <a class="btn btn-light" href="#contact">Ask about this project</a>
+        <article class="work-card" data-cat="mobile ai">
+          <div class="work-visual">
+            <div class="work-shots">
+              <img src="assets/shots/safespend-safe-to-spend.jpg" alt="SafeSpend safe-to-spend screen" width="540" height="960" loading="lazy" />
+              <img src="assets/shots/safespend-risk-fund.jpg" alt="SafeSpend risk fund screen" width="540" height="960" loading="lazy" />
+            </div>
           </div>
-        </div>
-        <div class="feature-media">
-          <pre class="agent-terminal"><span class="term-dim">$</span> run agent --goal "ship the release"
+          <div class="work-copy">
+            <span class="work-tag">Product · Finance</span>
+            <h3>SafeSpend</h3>
+            <p>A daily-limit money manager that tells you the maximum safe spend before the money runs out. Offline, no login, built for low-end Android.</p>
+            <ul class="work-tags"><li>Flutter</li><li>Offline</li><li>Android</li></ul>
+            <a class="work-link" href="#contact">Ask about SafeSpend <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="ai security">
+          <div class="work-visual">
+            <pre class="work-terminal"><span class="term-dim">$</span> run agent --goal "ship safely"
 <span class="term-accent">→</span> plan     3 steps
 <span class="term-accent">→</span> tool     fs.read packages.json
 <span class="term-accent">→</span> observe  version 1.8.0
 <span class="term-accent">→</span> tool     shell.run build
 <span class="term-accent">→</span> check    signed AAB
 <span class="term-ok">✓</span> done in 42s</pre>
-        </div>
-      </article>
+          </div>
+          <div class="work-copy">
+            <span class="work-tag">Agent · Automation</span>
+            <h3>AI Agent Runtime</h3>
+            <p>A private agent harness with a plan → act → observe loop, sandboxed tools, browser-driven model transport and portable session checkpoints.</p>
+            <ul class="work-tags"><li>Python</li><li>LLM</li><li>CDP</li></ul>
+            <a class="work-link" href="#contact">Ask about this project <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <article class="research-strip">
+    <!-- ================= EXPERTISE ================= -->
+    <section id="expertise" class="section expertise">
+      <div class="section-head">
         <div>
-          <span class="tag">Research · Android</span>
-          <h3>iShare / ShareMe teardown</h3>
-          <p>Version-by-version reverse-engineering and growth study of a fast file-sharing app — feature map, ad stack, ASO pattern and release history.</p>
+          <p class="kicker">Capabilities</p>
+          <h2 class="section-title">AI engineering with a security mindset.</h2>
+          <p class="section-sub">I build the product and threat-model how it can fail.</p>
         </div>
-        <a class="btn btn-ghost" href="#contact">Request the teardown</a>
-      </article>
+        <a class="link-arrow" href="#contact">Request a security review <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="bento">
+        <article class="bento-card bento-wide">
+          <div class="bento-ico">SEC</div>
+          <h3>Cybersecurity &amp; App Security</h3>
+          <p>Security is part of the build, not a bolt-on. I threat-model the product, review the code and harden the release before it reaches users.</p>
+          <ul class="bento-list">
+            <li>Threat modeling for AI, mobile and web products</li>
+            <li>Secure code review and vulnerability triage</li>
+            <li>Android app hardening — keystore, root, tamper checks</li>
+            <li>API, webhook and authentication security</li>
+            <li>LLM and prompt-injection defenses</li>
+          </ul>
+        </article>
+        <article class="bento-card">
+          <div class="bento-ico">AI</div>
+          <h3>AI Engineering</h3>
+          <p>LLM integration, RAG, agents, vision, voice and on-device ML — evaluated for reliability, not just demo quality.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-ico">APP</div>
+          <h3>Mobile Apps</h3>
+          <p>Flutter and native Android/iOS apps, built for real users, low-end devices and store review.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-ico">WEB</div>
+          <h3>Full-Stack Web</h3>
+          <p>React/Next.js front-ends with Node, NestJS or Python backends, auth, payments and deployment.</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-ico">OPS</div>
+          <h3>Cloud &amp; DevOps</h3>
+          <p>Docker, CI/CD, Linux and cloud hardening for small teams that need production reliability.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section id="research" class="section research">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Research</p>
+          <h2 class="section-title">Notes from the lab.</h2>
+          <p class="section-sub">Security and reliability questions I keep running into while shipping AI products.</p>
+        </div>
+        <a class="link-arrow" href="research/">All research <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="research-grid">
+        <a class="research-card" href="research/prompt-injection-benchmark-notes.html">
+          <span class="research-num">R-01</span>
+          <h3>Prompt Injection Benchmark Notes</h3>
+          <p>A practical way to test whether an AI feature can be talked out of its instructions.</p>
+          <span class="research-meta">AI Security · Research note</span>
+        </a>
+        <a class="research-card" href="research/llm-tool-calling-reliability.html">
+          <span class="research-num">R-02</span>
+          <h3>LLM Tool-Calling Reliability</h3>
+          <p>Where agents fail when tools get real permissions — and the guardrails that help.</p>
+          <span class="research-meta">AI Agents · Research note</span>
+        </a>
+        <a class="research-card" href="research/android-vpn-telemetry-review.html">
+          <span class="research-num">R-03</span>
+          <h3>Android VPN Telemetry Review</h3>
+          <p>What a consumer VPN client should never log, send or expose.</p>
+          <span class="research-meta">Mobile Security · Research note</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= WRITING ================= -->
+    <section id="writing" class="section writing">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Writing</p>
+          <h2 class="section-title">Notes from the build.</h2>
+          <p class="section-sub">AI engineering, cybersecurity and the places they meet.</p>
+        </div>
+        <a class="link-arrow" href="blog/">All posts <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="post-grid">
+        <a class="post-card" href="blog/prompt-injection-in-production-ai-apps.html">
+          <span class="post-cat">Cybersecurity</span>
+          <h3>Prompt Injection in Production AI Apps</h3>
+          <p>Why “just add a system prompt” is not a security control, and what to do instead.</p>
+          <span class="post-meta">2026 · 8 min read</span>
+        </a>
+        <a class="post-card" href="blog/securing-rag-pipelines.html">
+          <span class="post-cat">AI Security</span>
+          <h3>Securing RAG Pipelines</h3>
+          <p>Poisoning, leakage and retrieval integrity when your AI answers from private data.</p>
+          <span class="post-meta">2026 · 9 min read</span>
+        </a>
+        <a class="post-card" href="blog/android-app-hardening-keystore-root-tamper.html">
+          <span class="post-cat">Mobile Security</span>
+          <h3>Android App Hardening: Keystore, Root and Tamper Checks</h3>
+          <p>A practical hardening checklist for apps that handle money, identity or private data.</p>
+          <span class="post-meta">2026 · 8 min read</span>
+        </a>
+        <a class="post-card" href="blog/threat-modeling-ai-agents-tool-access.html">
+          <span class="post-cat">AI Security</span>
+          <h3>Threat Modeling AI Agents with Tool Access</h3>
+          <p>When an agent can read files, run shell commands and call APIs, the threat model changes.</p>
+          <span class="post-meta">2026 · 9 min read</span>
+        </a>
+        <a class="post-card" href="blog/owasp-mobile-top-10-flutter.html">
+          <span class="post-cat">Mobile Security</span>
+          <h3>OWASP Mobile Top 10 in Flutter</h3>
+          <p>The mobile risks that actually show up in Flutter apps — and how to close them.</p>
+          <span class="post-meta">2026 · 8 min read</span>
+        </a>
+        <a class="post-card" href="blog/from-idea-to-play-store-release-checklist.html">
+          <span class="post-cat">Engineering</span>
+          <h3>From Idea to Play Store: A Release Checklist</h3>
+          <p>The technical, security and store steps I run before an Android release.</p>
+          <span class="post-meta">2026 · 7 min read</span>
+        </a>
+      </div>
     </section>
 
     <!-- ================= APPS ================= -->
     <section id="apps" class="section apps">
       <div class="section-head">
-        <p class="kicker">Apps &amp; builds</p>
-        <h2 class="section-title">Sixteen apps, one standard.</h2>
-        <p class="section-sub">Shipped titles, work in progress and republished classics.</p>
+        <div>
+          <p class="kicker">Apps &amp; builds</p>
+          <h2 class="section-title">Sixteen apps, one standard.</h2>
+          <p class="section-sub">Shipped titles, work in progress and republished classics.</p>
+        </div>
       </div>
-
       <div class="app-grid">
-        <article class="app-card">
-          <img src="assets/apps/zerova.png" alt="Zerova VPN app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">Zerova VPN</span>
-          <span class="app-meta">Privacy · Published</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/safespend.png" alt="SafeSpend app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">SafeSpend</span>
-          <span class="app-meta">Finance · Android</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/camgate.png" alt="CamGate app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">CamGate</span>
-          <span class="app-meta">Camera · Privacy</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/muslimsalat.png" alt="Muslim Salat app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">Muslim Salat</span>
-          <span class="app-meta">Lifestyle · Android</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/besttempmail.png" alt="Best Temp Mail app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">Best Temp Mail</span>
-          <span class="app-meta">Privacy · Android</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/coresizer.png" alt="CoreSizer app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">CoreSizer</span>
-          <span class="app-meta">Business tool</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/netcarve.png" alt="NetCarve app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">NetCarve</span>
-          <span class="app-meta">Networking</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/rise.png" alt="Rise app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">Rise</span>
-          <span class="app-meta">AI · Productivity</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/aniloom.png" alt="AniLoom app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">AniLoom</span>
-          <span class="app-meta">Media · Android TV</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/animenook.png" alt="AnimeNook app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">AnimeNook</span>
-          <span class="app-meta">Offline utility</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/animeye.png" alt="AniEye app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">AniEye</span>
-          <span class="app-meta">Offline utility</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/aniworthy.png" alt="AniWorthy app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">AniWorthy</span>
-          <span class="app-meta">Game</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/episovue.png" alt="Episovue app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">Episovue</span>
-          <span class="app-meta">Game</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/plotvard.png" alt="Plotvard app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">Plotvard</span>
-          <span class="app-meta">Offline utility</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/toondra.png" alt="Toondra app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">Toondra</span>
-          <span class="app-meta">Offline utility</span>
-        </article>
-        <article class="app-card">
-          <img src="assets/apps/rekordly.png" alt="Rekordly app icon" width="160" height="160" loading="lazy" />
-          <span class="app-name">Rekordly</span>
-          <span class="app-meta">Utility</span>
-        </article>
+        <article class="app-card"><img src="assets/apps/zerova.png" alt="Zerova VPN app icon" width="160" height="160" loading="lazy" /><span class="app-name">Zerova VPN</span><span class="app-meta">Privacy · Published</span></article>
+        <article class="app-card"><img src="assets/apps/safespend.png" alt="SafeSpend app icon" width="160" height="160" loading="lazy" /><span class="app-name">SafeSpend</span><span class="app-meta">Finance · Android</span></article>
+        <article class="app-card"><img src="assets/apps/camgate.png" alt="CamGate app icon" width="160" height="160" loading="lazy" /><span class="app-name">CamGate</span><span class="app-meta">Camera · Privacy</span></article>
+        <article class="app-card"><img src="assets/apps/muslimsalat.png" alt="Muslim Salat app icon" width="160" height="160" loading="lazy" /><span class="app-name">Muslim Salat</span><span class="app-meta">Lifestyle · Android</span></article>
+        <article class="app-card"><img src="assets/apps/besttempmail.png" alt="Best Temp Mail app icon" width="160" height="160" loading="lazy" /><span class="app-name">Best Temp Mail</span><span class="app-meta">Privacy · Android</span></article>
+        <article class="app-card"><img src="assets/apps/coresizer.png" alt="CoreSizer app icon" width="160" height="160" loading="lazy" /><span class="app-name">CoreSizer</span><span class="app-meta">Business tool</span></article>
+        <article class="app-card"><img src="assets/apps/netcarve.png" alt="NetCarve app icon" width="160" height="160" loading="lazy" /><span class="app-name">NetCarve</span><span class="app-meta">Networking</span></article>
+        <article class="app-card"><img src="assets/apps/rise.png" alt="Rise app icon" width="160" height="160" loading="lazy" /><span class="app-name">Rise</span><span class="app-meta">AI · Productivity</span></article>
+        <article class="app-card"><img src="assets/apps/aniloom.png" alt="AniLoom app icon" width="160" height="160" loading="lazy" /><span class="app-name">AniLoom</span><span class="app-meta">Media · Android TV</span></article>
+        <article class="app-card"><img src="assets/apps/animenook.png" alt="AnimeNook app icon" width="160" height="160" loading="lazy" /><span class="app-name">AnimeNook</span><span class="app-meta">Offline utility</span></article>
+        <article class="app-card"><img src="assets/apps/animeye.png" alt="AniEye app icon" width="160" height="160" loading="lazy" /><span class="app-name">AniEye</span><span class="app-meta">Offline utility</span></article>
+        <article class="app-card"><img src="assets/apps/aniworthy.png" alt="AniWorthy app icon" width="160" height="160" loading="lazy" /><span class="app-name">AniWorthy</span><span class="app-meta">Game</span></article>
+        <article class="app-card"><img src="assets/apps/episovue.png" alt="Episovue app icon" width="160" height="160" loading="lazy" /><span class="app-name">Episovue</span><span class="app-meta">Game</span></article>
+        <article class="app-card"><img src="assets/apps/plotvard.png" alt="Plotvard app icon" width="160" height="160" loading="lazy" /><span class="app-name">Plotvard</span><span class="app-meta">Offline utility</span></article>
+        <article class="app-card"><img src="assets/apps/toondra.png" alt="Toondra app icon" width="160" height="160" loading="lazy" /><span class="app-name">Toondra</span><span class="app-meta">Offline utility</span></article>
+        <article class="app-card"><img src="assets/apps/rekordly.png" alt="Rekordly app icon" width="160" height="160" loading="lazy" /><span class="app-name">Rekordly</span><span class="app-meta">Utility</span></article>
       </div>
     </section>
 
     <!-- ================= ABOUT ================= -->
     <section id="about" class="section about">
       <div class="section-head">
-        <p class="kicker">About</p>
-        <h2 class="section-title">Engineer, builder, shipper.</h2>
+        <div>
+          <p class="kicker">About</p>
+          <h2 class="section-title">Engineer. Builder. Security-minded.</h2>
+        </div>
       </div>
       <div class="about-grid">
-        <div class="about-text">
+        <div class="about-left">
+          <div class="about-photo">
+            <img src="assets/profile-560.jpg" alt="Portrait of Zubair Alam" width="560" height="560" loading="lazy" />
+          </div>
+          <ul class="about-facts">
+            <li><span class="fact-k">Role</span><span class="fact-v">AI Software Engineer</span></li>
+            <li><span class="fact-k">Focus</span><span class="fact-v">AI + Cybersecurity</span></li>
+            <li><span class="fact-k">Studio</span><span class="fact-v">Ryza Dev · Shadow Ltd</span></li>
+            <li><span class="fact-k">Shipped</span><span class="fact-v">40+ products</span></li>
+            <li><span class="fact-k">Rating</span><span class="fact-v">5.0 client rating</span></li>
+            <li><span class="fact-k">Location</span><span class="fact-v">Bogura / Dhaka, BD</span></li>
+          </ul>
+        </div>
+        <div class="about-copy">
           <p>
-            I'm an <strong>AI Software Engineer</strong> who builds end-to-end products — from the
-            AI layer and backend to polished mobile and web front-ends. My work spans
-            <strong>AI app development</strong>, <strong>Android / Kotlin &amp; Flutter</strong>,
-            <strong>full-stack web platforms</strong>, <strong>VPN clients</strong> and
-            <strong>autonomous systems</strong>.
-          </p>
-          <p>
-            Alongside client work, I contribute to an <strong>Air Force research &amp; development
-            project</strong> and maintain a large open-source footprint — autonomous systems,
-            radio/SDR tooling, computer vision, machine-learning experiments and more.
+            I'm <strong>Zubair Alam</strong> — an AI Software Engineer and Cybersecurity Specialist
+            from Bangladesh. I build end-to-end AI products and treat security as a first-class part
+            of the build: threat modeling, secure code review, app hardening and safe deployment.
           </p>
           <p>
             I've shipped <strong>40+ products</strong> through <strong>Ryza Dev</strong> and
-            <strong>Shadow Ltd</strong>, with a <strong>5.0 client rating</strong> across
-            independent reviews — helping founders and teams take apps from idea to store without
-            the usual publishing headaches.
+            <strong>Shadow Ltd</strong>, with a <strong>5.0 client rating</strong> across independent
+            reviews — helping founders and teams take apps from idea to store without the usual
+            publishing headaches.
           </p>
           <p>
-            I completed my BSc in Computer Science &amp; Engineering at the
-            <strong>European University of Bangladesh</strong> and am working toward a master's
-            abroad to deepen my engineering and AI skills.
+            Alongside client work, I contribute to an <strong>Air Force research &amp; development
+            project</strong> and maintain a <strong>160+ repository</strong> open-source footprint
+            across AI, radio/SDR tooling, computer vision and embedded systems. I completed my BSc
+            in Computer Science &amp; Engineering at the <strong>European University of
+            Bangladesh</strong> and am working toward a master's abroad.
+          </p>
+          <p class="reviews-note">
+            <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            · 5.0 rating · 41 five-star reviews · Google Play Academy · HackerRank
           </p>
           <div class="about-actions">
             <a class="btn btn-ghost" href="bio/">Full bio</a>
@@ -383,107 +469,22 @@
             <a class="btn btn-ghost" href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
           </div>
         </div>
-        <div class="about-side">
-          <ul class="facts">
-            <li><span class="fact-k">Role</span><span class="fact-v">AI Software Engineer</span></li>
-            <li><span class="fact-k">Studio</span><span class="fact-v">Ryza Dev · Shadow Ltd</span></li>
-            <li><span class="fact-k">Shipped</span><span class="fact-v">40+ products</span></li>
-            <li><span class="fact-k">Rating</span><span class="fact-v">5.0 client rating</span></li>
-            <li><span class="fact-k">Education</span><span class="fact-v">BSc in CSE</span></li>
-            <li><span class="fact-k">Location</span><span class="fact-v">Bogura / Dhaka, Bangladesh</span></li>
-            <li><span class="fact-k">Languages</span><span class="fact-v">English · Bangla · Hindi · Urdu</span></li>
-          </ul>
-          <p class="reviews-note">
-            <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
-            · Google Play Academy · HackerRank
-          </p>
-        </div>
       </div>
-    </section>
-
-    <!-- ================= EXPERTISE ================= -->
-    <section id="expertise" class="section expertise">
-      <div class="section-head">
-        <p class="kicker">Capabilities</p>
-        <h2 class="section-title">What I do.</h2>
-        <p class="section-sub">End to end — the AI layer, the backend, the app and the store listing.</p>
-      </div>
-      <div class="expertise-grid">
-        <article class="expertise-card">
-          <div class="expertise-ico">AI</div>
-          <h3>AI Engineering</h3>
-          <p>LLM integration, chatbots, RAG, vision, voice and on-device ML.</p>
-        </article>
-        <article class="expertise-card">
-          <div class="expertise-ico">APP</div>
-          <h3>Mobile Apps</h3>
-          <p>Flutter and native Android/iOS apps, built for real users and real devices.</p>
-        </article>
-        <article class="expertise-card">
-          <div class="expertise-ico">WEB</div>
-          <h3>Full-Stack Web</h3>
-          <p>React/Next.js front-ends with Node, NestJS or Python backends.</p>
-        </article>
-        <article class="expertise-card">
-          <div class="expertise-ico">PUB</div>
-          <h3>App Publishing</h3>
-          <p>Google Play and App Store publishing, DUNS, data-safety and store compliance.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= WRITING ================= -->
-    <section id="writing" class="section writing">
-      <div class="section-head">
-        <p class="kicker">Writing</p>
-        <h2 class="section-title">Notes from the build.</h2>
-        <p class="section-sub">Engineering, not hype — how these products actually get made.</p>
-      </div>
-      <div class="blog-grid">
-        <a class="blog-card" href="blog/shipping-ai-mobile-apps-end-to-end.html">
-          <span class="blog-date">Engineering</span>
-          <h3>Shipping an AI Mobile App End-to-End: Idea to Google Play</h3>
-          <p>The full pipeline — scoping, the AI layer, Flutter delivery, and getting past store review.</p>
-          <span class="blog-more">Read post →</span>
-        </a>
-        <a class="blog-card" href="blog/rag-in-production-without-the-hype.html">
-          <span class="blog-date">AI</span>
-          <h3>RAG in Production, Without the Hype</h3>
-          <p>What actually matters when retrieval has to work for real users — chunking, evals, guardrails.</p>
-          <span class="blog-more">Read post →</span>
-        </a>
-        <a class="blog-card" href="blog/wireguard-vpn-to-google-play.html">
-          <span class="blog-date">Mobile</span>
-          <h3>Shipping a WireGuard VPN to Google Play</h3>
-          <p>Native tunneling, the VPN service declaration, data-safety forms and store review survival.</p>
-          <span class="blog-more">Read post →</span>
-        </a>
-        <a class="blog-card" href="blog/on-device-ai-agents-tool-calling.html">
-          <span class="blog-date">Agents</span>
-          <h3>On-Device AI Agents with LLM Tool-Calling</h3>
-          <p>Designing reliable agents that automate real phone and desktop workflows — safely.</p>
-          <span class="blog-more">Read post →</span>
-        </a>
-      </div>
-      <div class="more"><a class="btn btn-ghost" href="blog/">Read all posts</a></div>
     </section>
 
     <!-- ================= CONTACT ================= -->
     <section id="contact" class="section contact">
       <div class="contact-card">
         <p class="kicker">Contact</p>
-        <h2>Let's build something.</h2>
-        <p>Open to AI engineering work, mobile and web products, research collaborations and opportunities abroad.</p>
+        <h2>Let's build something secure.</h2>
+        <p>Open to AI engineering, security reviews, mobile and web products, research collaborations and opportunities abroad.</p>
         <div class="contact-actions">
           <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Email me</a>
           <a class="btn btn-ghost" href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
         </div>
-        <p class="contact-note">
-          Based in Bangladesh · working worldwide ·
-          <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
-        </p>
+        <p class="contact-note">Based in Bangladesh · working worldwide · <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a></p>
       </div>
     </section>
   </main>
@@ -495,14 +496,15 @@
           <span class="brand-mark">ZA</span>
           <span class="brand-text">Zubair Alam</span>
         </a>
-        <p>AI Software Engineer · building and shipping AI products from Bangladesh to the world.</p>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
         <a href="#work">Selected work</a>
         <a href="#apps">Apps &amp; builds</a>
-        <a href="#about">About</a>
+        <a href="#research">Research</a>
         <a href="#writing">Writing</a>
+        <a href="#about">About</a>
         <a href="bio/">Full bio</a>
       </div>
       <div class="footer-col">

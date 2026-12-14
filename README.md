@@ -12,8 +12,11 @@ styles.css          # Main styles
 pages.css           # Shared styles for blog & project subpages
 main.js             # Nav, counters, reveal animations
 blog/
-  index.html        # Blog listing
+  index.html        # Blog listing with filters and search
   *.html            # Blog posts
+research/
+  index.html        # Research notes listing
+  *.html            # Individual research notes
 projects/
   *.html            # Project case studies
 sitemap.xml         # SEO sitemap

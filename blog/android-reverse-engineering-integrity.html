@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android Reverse Engineering and App Integrity — Zubair Alam</title>
+  <meta name="description" content="What attackers see when they unpack your APK, what integrity checks can and cannot do, and how to make tampering expensive." />
+  <meta name="keywords" content="Android, Reverse Engineering, App Integrity, Play Integrity, AI Security, Cybersecurity, Mobile Security" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Android Reverse Engineering and App Integrity — Zubair Alam" />
+  <meta property="og:description" content="What attackers see when they unpack your APK, what integrity checks can and cannot do, and how to make tampering expensive." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/android-reverse-engineering-integrity.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Android Reverse Engineering and App Integrity — Zubair Alam" />
+  <meta name="twitter:description" content="What attackers see when they unpack your APK, what integrity checks can and cannot do, and how to make tampering expensive." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/android-reverse-engineering-integrity.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Android Reverse Engineering and App Integrity",
+    "description": "What attackers see when they unpack your APK, what integrity checks can and cannot do, and how to make tampering expensive.",
+    "datePublished": "2026-09-20",
+    "dateModified": "2026-09-20",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/android-reverse-engineering-integrity.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Android, Reverse Engineering, App Integrity, Play Integrity",
+    "articleSection": "Mobile Security"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Android Reverse Engineering and App Integrity</nav>
+      <div class="article-head">
+        <span class="kicker">Mobile Security</span>
+        <h1>Android Reverse Engineering and App Integrity</h1>
+        <p class="article-meta"><span>2026-09-20</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Every Android APK can be unpacked. The question is what an attacker finds and how much work it takes to change behavior. App integrity is not about making reverse engineering impossible. It is about removing secrets, raising the cost of tampering and making server-side decisions safe when the client is modified.</p>
+<h2 id="what-an-attacker-sees">What an attacker sees</h2>
+<ul><li>The DEX bytecode, resources and assets.</li><li>Native libraries bundled with the app.</li><li>Manifest components, permissions and exported surfaces.</li><li>Hard-coded URLs, keys and configuration.</li><li>Third-party SDKs and their behavior.</li></ul>
+<p>If a secret is in the APK, assume it is public. If a business rule is enforced only in the client, assume it can be bypassed.</p>
+<h2 id="what-integrity-checks-can-do">What integrity checks can do</h2>
+<p>Integrity signals are useful for risk-based decisions:</p>
+<ul><li><strong>Signature verification</strong> — detect repackaging signed with a different key.</li><li><strong>Play Integrity API</strong> — get signals about app and device integrity.</li><li><strong>Root and hook detection</strong> — detect common instrumentation.</li><li><strong>Debugger checks</strong> — detect attached debuggers.</li></ul>
+<p>These checks are bypassable on a compromised device. They are risk signals, not absolute gates. Use them to require re-authentication, limit sensitive features or flag the session for review.</p>
+<h2 id="what-they-cannot-do">What they cannot do</h2>
+<ul><li>Stop a determined attacker with full device control.</li><li>Protect secrets embedded in the app.</li><li>Replace server-side authorization.</li><li>Guarantee that a request came from an unmodified client.</li></ul>
+<p>Design the server as if the client is hostile. The client should be a UI and a thin protocol adapter, not the authority.</p>
+<h2 id="defenses-that-matter">Defenses that matter</h2>
+<ul><li><strong>Move trust to the server.</strong> Enforce authorization, limits and business rules server-side.</li><li><strong>Use short-lived tokens.</strong> Reduce the value of a stolen token.</li><li><strong>Bind tokens to a device where appropriate.</strong> Consider device attestation for high-risk actions.</li><li><strong>Remove secrets.</strong> Proxy third-party APIs through your backend.</li><li><strong>Obfuscate release builds.</strong> Use R8 and Flutter's <code>--obfuscate --split-debug-info</code>.</li><li><strong>Strip debugging and logging.</strong> Remove verbose logs and test endpoints.</li><li><strong>Verify signatures.</strong> Check the signing certificate and compare with the expected value.</li><li><strong>Monitor anomalies.</strong> Alert on impossible travel, unusual device changes and sudden API patterns.</li></ul>
+<h2 id="flutter-specifics">Flutter specifics</h2>
+<p>Flutter release builds can be obfuscated with <code>--obfuscate --split-debug-info=build/symbols</code>. Keep the symbol files private; they are useful for crash reporting and for attackers. Hermes/bytecode analysis is harder than plain Dart, but secrets are still extractable. Do not rely on obfuscation for security.</p>
+<h2 id="a-realistic-integrity-design">A realistic integrity design</h2>
+<ol><li>Use Play Integrity on sensitive actions.</li><li>Verify the app signature and compare to the expected certificate.</li><li>Send a risk score to the server, not a boolean “trusted” flag.</li><li>Require step-up authentication for high-risk actions.</li><li>Log and rate-limit suspicious sessions.</li><li>Keep the server authoritative for permissions and money.</li></ol>
+<h2 id="checklist">Checklist</h2>
+<ul><li>No secrets embedded in the APK.</li><li>Sensitive rules enforced server-side.</li><li>Release builds obfuscated; symbols archived privately.</li><li>Debug logging and test endpoints removed.</li><li>Play Integrity used as a risk signal.</li><li>Signature verification implemented.</li><li>Step-up auth for high-risk actions.</li><li>Anomaly monitoring and rate limits in place.</li></ul>
+          </div>
+          <ul class="article-tags"><li>Android</li><li>Reverse Engineering</li><li>App Integrity</li><li>Play Integrity</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="android-app-hardening-keystore-root-tamper.html"><span>Mobile Security</span><strong>Android App Hardening: Keystore, Root and Tamper Checks</strong></a><a class="related-card" href="owasp-mobile-top-10-flutter.html"><span>Mobile Security</span><strong>OWASP Mobile Top 10 in Flutter</strong></a><a class="related-card" href="mobile-permissions-least-privilege.html"><span>Mobile Security</span><strong>Mobile Permissions: Least Privilege in Practice</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#what-an-attacker-sees">What an attacker sees</a></li><li><a href="#what-integrity-checks-can-do">What integrity checks can do</a></li><li><a href="#what-they-cannot-do">What they cannot do</a></li><li><a href="#defenses-that-matter">Defenses that matter</a></li><li><a href="#flutter-specifics">Flutter specifics</a></li><li><a href="#a-realistic-integrity-design">A realistic integrity design</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

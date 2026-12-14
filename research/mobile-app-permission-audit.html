@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile App Permission Audit — Zubair Alam</title>
+  <meta name="description" content="A repeatable audit for Android and iOS permissions, SDK collection and store data-safety alignment." />
+  <meta name="keywords" content="Permissions, Mobile Security, Privacy, Google Play, AI Security, Cybersecurity, Research" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Mobile App Permission Audit — Zubair Alam" />
+  <meta property="og:description" content="A repeatable audit for Android and iOS permissions, SDK collection and store data-safety alignment." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/research/mobile-app-permission-audit.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mobile App Permission Audit — Zubair Alam" />
+  <meta name="twitter:description" content="A repeatable audit for Android and iOS permissions, SDK collection and store data-safety alignment." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/research/mobile-app-permission-audit.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Mobile App Permission Audit",
+    "description": "A repeatable audit for Android and iOS permissions, SDK collection and store data-safety alignment.",
+    "datePublished": "2026-10-28",
+    "dateModified": "2026-10-28",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/research/mobile-app-permission-audit.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Permissions, Mobile Security, Privacy, Google Play",
+    "articleSection": "Research"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="index.html" class="active">Research</a>
+      <a href="../blog/">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Research</a><span>/</span>Mobile App Permission Audit</nav>
+      <div class="article-head">
+        <span class="kicker">Research</span>
+        <h1>Mobile App Permission Audit</h1>
+        <p class="article-meta"><span>2026-10-28</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Permissions are a proxy for data access. An audit should answer three questions: does the app need this permission, does the user understand why, and does the store listing match reality?</p>
+<h2 id="audit-steps">Audit steps</h2>
+<ol><li>List declared permissions in the merged Android manifest and iOS Info.plist.</li><li>Map each permission to a user-facing feature.</li><li>Identify permissions added by third-party SDKs.</li><li>Check runtime request timing and rationale.</li><li>Test denial and “don't ask again” behavior.</li><li>Compare with the privacy policy and data-safety form.</li></ol>
+<h2 id="android-specifics">Android specifics</h2>
+<ul><li>Review <code><uses-permission></code> and <code><uses-feature></code> in the merged manifest.</li><li>Check <code>maxSdkVersion</code> for legacy permissions.</li><li>Review exported components and intent filters.</li><li>Check <code>QUERY_ALL_PACKAGES</code>, accessibility, notification listener and VPN permissions carefully.</li><li>Verify foreground service types and notifications.</li></ul>
+<h2 id="ios-specifics">iOS specifics</h2>
+<ul><li>Review purpose strings; they must be specific and accurate.</li><li>Check tracking permissions and App Tracking Transparency.</li><li>Review background modes.</li><li>Verify photo and contact access scope.</li></ul>
+<h2 id="sdk-review">SDK review</h2>
+<p>SDKs often collect more than the app code. For each SDK:</p>
+<ul><li>what data does it collect?</li><li>does it initialize automatically?</li><li>can collection be disabled?</li><li>does it declare permissions or services?</li><li>is it necessary for the feature?</li></ul>
+<p>Remove SDKs you cannot justify.</p>
+<h2 id="store-alignment">Store alignment</h2>
+<p>The data-safety form and privacy labels must match actual behavior. If an SDK collects an identifier, declare it. If the app shares data with a third party, disclose it. Mismatches are a policy risk and a trust problem.</p>
+<h2 id="takeaway">Takeaway</h2>
+<p>A permission audit is not a one-time task. Re-run it after every dependency change and before every release. The merged manifest is the source of truth, not your app code.</p>
+          </div>
+          <ul class="article-tags"><li>Permissions</li><li>Mobile Security</li><li>Privacy</li><li>Google Play</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-benchmark-notes.html"><span>Research</span><strong>Prompt Injection Benchmark Notes</strong></a><a class="related-card" href="llm-tool-calling-reliability.html"><span>Research</span><strong>LLM Tool-Calling Reliability</strong></a><a class="related-card" href="android-vpn-telemetry-review.html"><span>Research</span><strong>Android VPN Telemetry Review</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#audit-steps">Audit steps</a></li><li><a href="#android-specifics">Android specifics</a></li><li><a href="#ios-specifics">iOS specifics</a></li><li><a href="#sdk-review">SDK review</a></li><li><a href="#store-alignment">Store alignment</a></li><li><a href="#takeaway">Takeaway</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

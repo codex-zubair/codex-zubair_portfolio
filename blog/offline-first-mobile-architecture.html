@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Designing Offline-First Mobile Apps — Zubair Alam</title>
+  <meta name="description" content="How to design mobile apps that work without a network, sync safely and do not lose user data." />
+  <meta name="keywords" content="Offline First, Mobile, Flutter, Architecture, AI Security, Cybersecurity, Mobile" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Designing Offline-First Mobile Apps — Zubair Alam" />
+  <meta property="og:description" content="How to design mobile apps that work without a network, sync safely and do not lose user data." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/offline-first-mobile-architecture.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Designing Offline-First Mobile Apps — Zubair Alam" />
+  <meta name="twitter:description" content="How to design mobile apps that work without a network, sync safely and do not lose user data." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/offline-first-mobile-architecture.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Designing Offline-First Mobile Apps",
+    "description": "How to design mobile apps that work without a network, sync safely and do not lose user data.",
+    "datePublished": "2026-08-03",
+    "dateModified": "2026-08-03",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/offline-first-mobile-architecture.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Offline First, Mobile, Flutter, Architecture",
+    "articleSection": "Mobile"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>Designing Offline-First Mobile Apps</nav>
+      <div class="article-head">
+        <span class="kicker">Mobile</span>
+        <h1>Designing Offline-First Mobile Apps</h1>
+        <p class="article-meta"><span>2026-08-03</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Offline-first is not just a cache. It is a data model where the local store is the source of truth for the user's current session, and the network is a synchronization channel. Done well, the app feels instant and works on bad connections. Done poorly, it loses data and creates conflicts.</p>
+<h2 id="start-with-the-user-s-mental-model">Start with the user's mental model</h2>
+<p>If the user taps “save,” the save should feel complete immediately, even offline. The app should show a clear state: saved locally, syncing, synced or failed. Never pretend something was saved when it was not.</p>
+<h2 id="local-first-data-model">Local-first data model</h2>
+<ul><li>Store data locally in a structured database.</li><li>Give every record a stable ID generated on the client.</li><li>Track <code>created_at</code>, <code>updated_at</code>, <code>deleted_at</code> and a sync state.</li><li>Prefer append-only or event-style records for critical data.</li><li>Keep a local outbox for pending writes.</li></ul>
+<p>The local database should be able to reconstruct the UI without the network.</p>
+<h2 id="sync-strategy">Sync strategy</h2>
+<p>There are several models:</p>
+<ul><li><strong>Last write wins</strong> — simple, but loses data.</li><li><strong>Server authoritative</strong> — the server decides conflicts; the client reconciles.</li><li><strong>Client authoritative</strong> — the client wins; good for personal data.</li><li><strong>CRDT/eventual consistency</strong> — richer but more complex.</li></ul>
+<p>Choose based on the product. For financial or inventory data, server authority with explicit conflict handling is usually safer. For notes and personal lists, client authority is often fine.</p>
+<h2 id="conflict-handling">Conflict handling</h2>
+<p>Conflicts are inevitable. Design for them:</p>
+<ul><li>Version records and reject stale writes.</li><li>Merge where possible; otherwise ask the user.</li><li>Keep a conflict copy rather than silently overwriting.</li><li>Log conflicts for support and debugging.</li></ul>
+<p>Do not hide conflicts behind a generic error. The user needs to know what happened.</p>
+<h2 id="security">Security</h2>
+<p>Offline data is still sensitive. Encrypt local stores where appropriate, exclude them from backups if needed, and clear them on logout. Consider device-bound keys from the Keystore/Keychain. Do not store long-lived tokens in plain preferences.</p>
+<h2 id="testing">Testing</h2>
+<p>Test with real conditions:</p>
+<ul><li>airplane mode;</li><li>slow and flaky networks;</li><li>app killed during sync;</li><li>server errors and partial responses;</li><li>clock changes and time zones;</li><li>multiple devices editing the same record;</li><li>storage full.</li></ul>
+<p>A sync engine that has never been tested under failure will fail in production.</p>
+<h2 id="a-practical-checklist">A practical checklist</h2>
+<ul><li>Local store is the source of truth for the UI.</li><li>Writes go to a local outbox and are retried.</li><li>IDs are generated client-side.</li><li>Sync state is visible to the user.</li><li>Conflicts are detected and handled explicitly.</li><li>Local data is encrypted or protected.</li><li>Logout clears local data.</li><li>Failure modes are tested.</li></ul>
+<p>Offline-first is a product advantage when it is honest. The worst outcome is an app that looks offline-capable but silently loses data.</p>
+          </div>
+          <ul class="article-tags"><li>Offline First</li><li>Mobile</li><li>Flutter</li><li>Architecture</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="flutter-performance-low-end-android.html"><span>Mobile</span><strong>Flutter Performance on Low-End Android</strong></a><a class="related-card" href="prompt-injection-in-production-ai-apps.html"><span>Cybersecurity</span><strong>Prompt Injection in Production AI Apps</strong></a><a class="related-card" href="securing-rag-pipelines.html"><span>AI Security</span><strong>Securing RAG Pipelines</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#start-with-the-user-s-mental-model">Start with the user's mental model</a></li><li><a href="#local-first-data-model">Local-first data model</a></li><li><a href="#sync-strategy">Sync strategy</a></li><li><a href="#conflict-handling">Conflict handling</a></li><li><a href="#security">Security</a></li><li><a href="#testing">Testing</a></li><li><a href="#a-practical-checklist">A practical checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

@@ -3,21 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>On-Device AI Agents with LLM Tool-Calling | Zubair Alam</title>
-  <meta name="description" content="Designing reliable on-device AI agents that automate real phone and desktop workflows with LLM tool-calling — safely and predictably." />
-  <meta name="keywords" content="AI agents, tool calling, LLM, on-device AI, automation, ADB, Zubair Alam" />
+  <title>On-Device AI Agents with LLM Tool-Calling — Zubair Alam</title>
+  <meta name="description" content="Designing reliable agents that automate real phone and desktop workflows — with permissions, budgets and human confirmation." />
+  <meta name="keywords" content="AI Agents, Tool Calling, Automation, LLM, AI Security, Cybersecurity, AI" />
   <meta name="author" content="Zubair Alam" />
-  <meta property="og:title" content="On-Device AI Agents with LLM Tool-Calling" />
-  <meta property="og:description" content="Designing reliable agents that automate real workflows — safely." />
+  <meta property="og:title" content="On-Device AI Agents with LLM Tool-Calling — Zubair Alam" />
+  <meta property="og:description" content="Designing reliable agents that automate real phone and desktop workflows — with permissions, budgets and human confirmation." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://codexzubair.com/blog/on-device-ai-agents-tool-calling.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="On-Device AI Agents with LLM Tool-Calling — Zubair Alam" />
+  <meta name="twitter:description" content="Designing reliable agents that automate real phone and desktop workflows — with permissions, budgets and human confirmation." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
   <link rel="canonical" href="https://codexzubair.com/blog/on-device-ai-agents-tool-calling.html" />
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../pages.css" />
   <script type="application/ld+json">
@@ -25,168 +32,104 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "On-Device AI Agents with LLM Tool-Calling",
-    "author": { "@type": "Person", "name": "Zubair Alam" },
-    "publisher": { "@type": "Person", "name": "Zubair Alam" },
-    "datePublished": "2026-03-08",
+    "description": "Designing reliable agents that automate real phone and desktop workflows \u2014 with permissions, budgets and human confirmation.",
+    "datePublished": "2026-06-16",
+    "dateModified": "2026-06-16",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
     "mainEntityOfPage": "https://codexzubair.com/blog/on-device-ai-agents-tool-calling.html",
-    "description": "Designing reliable agents that automate real workflows safely."
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "AI Agents, Tool Calling, Automation, LLM",
+    "articleSection": "AI"
   }
   </script>
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="aurora" aria-hidden="true">
-    <span class="aurora-a"></span>
-    <span class="aurora-b"></span>
-    <span class="aurora-c"></span>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
   </div>
-  <div class="noise" aria-hidden="true"></div>
-
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
   <header class="nav" id="nav">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
       <span class="brand-mark">ZA</span>
       <span class="brand-text">Zubair Alam</span>
     </a>
-    <nav class="nav-links">
-      <a href="../index.html#about">About</a>
+    <nav class="nav-links" aria-label="Primary">
       <a href="../index.html#work">Work</a>
-      <a href="../index.html#writing">Writing</a>
-      <a href="index.html">Blog</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
-    <a class="nav-cta" href="../index.html#contact">Start a project</a>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <main class="page-wrap">
-    <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Blog</a><span>/</span> Agents</nav>
+  <main>
 
-    <div class="article-head">
-      <span class="kicker">Agents</span>
-      <h1>On-Device AI Agents with LLM Tool-Calling</h1>
-      <div class="article-meta">
-        <span>By Zubair Alam</span><span>·</span><span>Mar 8, 2026</span><span>·</span><span>9 min read</span>
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>On-Device AI Agents with LLM Tool-Calling</nav>
+      <div class="article-head">
+        <span class="kicker">AI</span>
+        <h1>On-Device AI Agents with LLM Tool-Calling</h1>
+        <p class="article-meta"><span>2026-06-16</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>An on-device agent that can actually do things is a different product from a chatbot. It needs a loop, tools, state and a safety model. The interesting engineering is not the prompt; it is the runtime around it.</p>
+<h2 id="the-loop">The loop</h2>
+<p>A simple agent loop is:</p>
+<ol><li>Observe the current state.</li><li>Plan the next step.</li><li>Choose a tool and arguments.</li><li>Execute with permission checks.</li><li>Observe the result.</li><li>Repeat until done or a budget is exhausted.</li></ol>
+<p>The model proposes; the runtime decides. Keep the authorization step outside the model.</p>
+<h2 id="tools">Tools</h2>
+<p>Start with a small set:</p>
+<ul><li>read a file or record;</li><li>write a file or record;</li><li>search local data;</li><li>call a specific API;</li><li>send a message or notification;</li><li>run a constrained command.</li></ul>
+<p>Each tool needs:</p>
+<ul><li>a schema;</li><li>an allowlist;</li><li>a risk class;</li><li>a confirmation policy;</li><li>logging.</li></ul>
+<p>Do not give the agent a general shell if a narrow tool will do.</p>
+<h2 id="state-and-memory">State and memory</h2>
+<p>Keep a working memory of the current task and a bounded summary of prior steps. Do not flood the context with raw tool output. Compress and store checkpoints so a run can resume.</p>
+<p>For long tasks, persist checkpoints and make each step idempotent where possible.</p>
+<h2 id="guardrails">Guardrails</h2>
+<ul><li>step, tool, time and cost budgets;</li><li>allowlists for paths, domains and commands;</li><li>human confirmation for write/external actions;</li><li>output validation before execution;</li><li>a kill switch;</li><li>audit logs with redaction.</li></ul>
+<h2 id="reliability">Reliability</h2>
+<p>Test tool failures, timeouts, malformed responses and permission errors. A good agent reports failure and asks for help instead of improvising. Add retries with backoff for transient errors, but do not retry destructive actions blindly.</p>
+<h2 id="security">Security</h2>
+<p>An agent with tools is a privileged user. Threat-model it:</p>
+<ul><li>prompt injection through documents and tool output;</li><li>confused-deputy actions;</li><li>data exfiltration;</li><li>privilege creep;</li><li>runaway loops.</li></ul>
+<p>Run tools in a sandbox where possible. Separate read-only and write tools. Require confirmation for irreversible actions.</p>
+<h2 id="product-experience">Product experience</h2>
+<p>Show the user what the agent is doing. A visible plan and step log builds trust. Provide a stop button. Make it clear when the agent is waiting for confirmation. Do not hide failures.</p>
+<h2 id="checklist">Checklist</h2>
+<ul><li>Loop has step, tool, time and cost budgets.</li><li>Tools are scoped, allowlisted and risk-classified.</li><li>Write actions require confirmation.</li><li>State is checkpointed and bounded.</li><li>Tool failures are handled explicitly.</li><li>Sandboxing and least privilege applied.</li><li>Audit logs and kill switch exist.</li><li>The user can see and stop the run.</li></ul>
+          </div>
+          <ul class="article-tags"><li>AI Agents</li><li>Tool Calling</li><li>Automation</li><li>LLM</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="on-device-vs-cloud-ai-tradeoffs.html"><span>AI</span><strong>On-Device vs Cloud AI: Latency, Privacy and Cost</strong></a><a class="related-card" href="evaluating-llm-agents-guardrails.html"><span>AI</span><strong>Evaluating LLM Agents: Tests, Budgets and Guardrails</strong></a><a class="related-card" href="rag-in-production-without-the-hype.html"><span>AI</span><strong>RAG in Production, Without the Hype</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#the-loop">The loop</a></li><li><a href="#tools">Tools</a></li><li><a href="#state-and-memory">State and memory</a></li><li><a href="#guardrails">Guardrails</a></li><li><a href="#reliability">Reliability</a></li><li><a href="#security">Security</a></li><li><a href="#product-experience">Product experience</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
       </div>
     </div>
 
-    <div class="article-body">
-      <p>
-        An agent that can actually operate a device — schedule, message, file, automate — is dramatically more useful
-        than a chatbot. It's also dramatically easier to get wrong. I've built an on-device agent that drives phone and
-        desktop workflows through LLM tool-calling, and the hard part was never getting it to <em>do</em> things.
-        It was getting it to do the <em>right</em> things, reliably, without surprising anyone.
-      </p>
-      <p>Here's how I think about building these systems.</p>
-
-      <h2>Tools are the API — design them like one</h2>
-      <p>
-        The model can only act through the tools you expose. Every tool is a contract: a name, a description, a strict
-        schema, and a clear failure mode. Sloppy tool design is the number-one cause of flaky agents.
-      </p>
-      <ul>
-        <li><strong>One tool, one job.</strong> <code>send_message</code>, not <code>do_comms</code>.</li>
-        <li><strong>Validate every argument</strong> before acting — reject malformed input instead of guessing.</li>
-        <li><strong>Return structured results</strong> the model can reason about, including errors.</li>
-        <li><strong>Keep the set small.</strong> Too many tools and the model picks wrong; five to fifteen is a healthy range.</li>
-      </ul>
-      <pre><code>{
-  "name": "create_calendar_event",
-  "description": "Create an event. Confirm with the user first.",
-  "parameters": {
-    "title": "string",
-    "start": "ISO-8601 datetime",
-    "duration_minutes": "integer"
-  }
-}</code></pre>
-
-      <h2>Loop with a budget, not forever</h2>
-      <p>
-        Agents run in a loop: think → call tool → observe → repeat. Ungoverned, that loop burns tokens and can
-        thrash. I always cap it: a maximum number of steps, a wall-clock timeout, and a maximum cost per task. When
-        the budget runs out, the agent stops and reports — it does not keep improvising.
-      </p>
-      <div class="callout">
-        <p><strong>Guardrail:</strong> every agent run has a hard step limit and timeout. Failure is a valid, reportable outcome.</p>
-      </div>
-
-      <h2>Human-in-the-loop for anything consequential</h2>
-      <p>
-        Autonomy should be proportional to reversibility. Reading a calendar or summarising an inbox can run without
-        asking. Sending a message, making a payment, or deleting files must be confirmed. I classify every tool by
-        risk level and gate the high-risk ones behind an explicit confirmation step.
-      </p>
-      <ul>
-        <li><strong>Read-only tools</strong> — run freely.</li>
-        <li><strong>Write tools</strong> — show the proposed action, require confirmation.</li>
-        <li><strong>Destructive / external tools</strong> — confirmation plus an undo path where possible.</li>
-      </ul>
-
-      <h2>Constrained outputs beat clever prompts</h2>
-      <p>
-        Asking a model to "call the right function" in prose is unreliable. Using strict tool schemas — or structured
-        JSON output with validation — turns action selection into a parsing problem you can verify. I validate the
-        model's tool call against its schema and retry once on a formatting error, then fail cleanly.
-      </p>
-      <p>
-        On-device, I keep a small local model for intent classification and routing, and fall back to a larger cloud
-        model only for genuinely complex steps. That keeps most runs fast, private, and cheap.
-      </p>
-
-      <h2>State and memory need a plan</h2>
-      <p>
-        Agents that forget context repeat themselves; agents that remember everything become slow and expensive. I
-        keep a short working memory of the current task and a bounded summary of prior steps, and I never let raw
-        tool output flood the context. Summarise and compress as you go.
-      </p>
-
-      <h2>Determinism where it counts</h2>
-      <p>
-        Local automation — via ADB, accessibility services, or shell — is inherently stateful and can drift. So where
-        I can, I replace "the model figures it out" with deterministic glue: for a known task, the agent selects a
-        workflow and the workflow executes predictable steps. The LLM decides <em>what</em>; tested code decides
-        <em>how</em>.
-      </p>
-
-      <h2>Observability is mandatory</h2>
-      <p>
-        Log every step: the model's reasoning summary, the tool called, the arguments, the result, and the timing.
-        Without this you cannot debug a non-deterministic system. With it, failures become reproducible and fixable.
-        I also track success rate per tool and per task type — that's where tuning effort actually pays off.
-      </p>
-
-      <h2>Security, always</h2>
-      <p>
-        An agent with device access is a powerful capability and a serious attack surface. Prompt-injection via
-        content the agent reads is a real threat. My mitigations: never let untrusted content trigger tool calls
-        directly, validate all arguments against schemas, run tools with least privilege, and require confirmation on
-        anything that leaves the device.
-      </p>
-
-      <h2>What makes an agent good</h2>
-      <p>
-        A good on-device agent is boring in the best way: small, well-described tools; a bounded loop; confirmation
-        for anything irreversible; strict output validation; summarised memory; and full logging. The intelligence is
-        necessary but not sufficient — the engineering discipline around it is what turns a neat demo into something
-        people trust with their actual workflows.
-      </p>
-    </div>
-
-    <ul class="article-tags">
-      <li>AI Agents</li><li>LLM</li><li>Tool-Calling</li><li>Automation</li><li>Security</li>
-    </ul>
-
-    <div class="article-cta">
-      <h3>Building an agent or automation?</h3>
-      <p>I design agents and automations that are reliable, safe and genuinely useful.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
-        <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
-      </div>
-    </div>
   </main>
-
+  
   <footer class="footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -194,31 +137,33 @@
           <span class="brand-mark">ZA</span>
           <span class="brand-text">Zubair Alam</span>
         </a>
-        <p>AI Software Engineer · building and shipping AI products from Bangladesh to the world.</p>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
-        <a href="../index.html#apps">Apps &amp; builds</a>
         <a href="../index.html#work">Selected work</a>
-        <a href="../index.html#writing">Writing</a>
-        <a href="index.html">Blog</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
       </div>
       <div class="footer-col">
         <h4>Elsewhere</h4>
         <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
         <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
       </div>
     </div>
     <div class="footer-bottom">
       <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
-      <p class="built">AI Software Engineer · <a href="https://codexzubair.com">codexzubair.com</a></p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
     </div>
   </footer>
 
   <button class="to-top" aria-label="Back to top" hidden>↑</button>
-
   <script src="../main.js"></script>
+
 </body>
 </html>

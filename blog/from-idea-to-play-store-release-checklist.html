@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Idea to Play Store: A Release Checklist — Zubair Alam</title>
+  <meta name="description" content="The technical, security and store steps I run before an Android release — including the ones that cause rejections." />
+  <meta name="keywords" content="Android, Google Play, Release, App Security, AI Security, Cybersecurity, Engineering" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="From Idea to Play Store: A Release Checklist — Zubair Alam" />
+  <meta property="og:description" content="The technical, security and store steps I run before an Android release — including the ones that cause rejections." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/from-idea-to-play-store-release-checklist.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="From Idea to Play Store: A Release Checklist — Zubair Alam" />
+  <meta name="twitter:description" content="The technical, security and store steps I run before an Android release — including the ones that cause rejections." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/from-idea-to-play-store-release-checklist.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "From Idea to Play Store: A Release Checklist",
+    "description": "The technical, security and store steps I run before an Android release \u2014 including the ones that cause rejections.",
+    "datePublished": "2026-07-18",
+    "dateModified": "2026-07-18",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/from-idea-to-play-store-release-checklist.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Android, Google Play, Release, App Security",
+    "articleSection": "Engineering"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>From Idea to Play Store: A Release Checklist</nav>
+      <div class="article-head">
+        <span class="kicker">Engineering</span>
+        <h1>From Idea to Play Store: A Release Checklist</h1>
+        <p class="article-meta"><span>2026-07-18</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>Shipping to Google Play is a sequence of small decisions. Most rejections come from a handful of avoidable issues. This is the checklist I run before a release.</p>
+<h2 id="product-and-scope">Product and scope</h2>
+<ul><li>The core flow works on a clean install.</li><li>The app does what the listing says it does.</li><li>There are no placeholder screens, dead buttons or sample data.</li><li>Permissions match real features.</li><li>The privacy policy is live and reachable.</li></ul>
+<h2 id="security">Security</h2>
+<ul><li>No secrets in the app or repo.</li><li>Sensitive tokens in secure storage.</li><li>Cleartext traffic disabled.</li><li>Authorization enforced server-side.</li><li>Release build obfuscated; debug logs removed.</li><li>Exported components reviewed.</li><li>Backups exclude sensitive data.</li><li>Third-party SDKs reviewed for permissions and data collection.</li></ul>
+<h2 id="store-listing">Store listing</h2>
+<ul><li>Title, short description and full description match the app.</li><li>Screenshots show the real app.</li><li>Feature graphic and icon meet the current requirements.</li><li>Content rating questionnaire completed accurately.</li><li>Data safety form matches actual collection and sharing.</li><li>Ads declaration is correct.</li><li>Target audience and families policy considered.</li><li>App access instructions provided if login is required.</li></ul>
+<h2 id="technical">Technical</h2>
+<ul><li>Version code incremented; version name is sensible.</li><li>Signed with the correct upload key.</li><li>Target SDK meets the current requirement.</li><li>64-bit support where required.</li><li>App bundle (AAB) builds cleanly.</li><li>Crash-free on a clean install and on upgrade.</li><li>Deep links and intents tested.</li><li>Offline and poor-network behavior tested.</li><li>Low-end device tested.</li></ul>
+<h2 id="policy-sensitive-areas">Policy-sensitive areas</h2>
+<ul><li>VPN apps: declare the VPN service correctly and explain the core functionality.</li><li>Health, finance and sensitive data: check the policy requirements.</li><li>Permissions: avoid broad permissions that are not core to the app.</li><li>Ads: no deceptive placement or interference.</li><li>User data: account deletion path if accounts are supported.</li><li>Subscriptions: clear pricing and cancellation.</li></ul>
+<h2 id="release">Release</h2>
+<ul><li>Staged rollout configured.</li><li>Monitoring for crashes, ANRs and reviews.</li><li>Rollback plan.</li><li>Support contact monitored.</li><li>Release notes written.</li></ul>
+<h2 id="post-release">Post-release</h2>
+<ul><li>Watch crash and ANR rates for the first 48 hours.</li><li>Check reviews and support messages.</li><li>Verify analytics and billing.</li><li>Patch quickly if a critical issue appears.</li></ul>
+<h2 id="common-rejection-causes">Common rejection causes</h2>
+<ul><li>Missing or broken privacy policy.</li><li>Data safety mismatch.</li><li>Permissions not justified.</li><li>Login required without test credentials.</li><li>Deceptive or broken functionality.</li><li>Target API level too low.</li><li>Ads policy violations.</li><li>Sensitive permissions without a core use case.</li></ul>
+<p>A release is not done when the build uploads. It is done when the app is live, monitored and supportable.</p>
+          </div>
+          <ul class="article-tags"><li>Android</li><li>Google Play</li><li>Release</li><li>App Security</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-in-production-ai-apps.html"><span>Cybersecurity</span><strong>Prompt Injection in Production AI Apps</strong></a><a class="related-card" href="securing-rag-pipelines.html"><span>AI Security</span><strong>Securing RAG Pipelines</strong></a><a class="related-card" href="android-app-hardening-keystore-root-tamper.html"><span>Mobile Security</span><strong>Android App Hardening: Keystore, Root and Tamper Checks</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#product-and-scope">Product and scope</a></li><li><a href="#security">Security</a></li><li><a href="#store-listing">Store listing</a></li><li><a href="#technical">Technical</a></li><li><a href="#policy-sensitive-areas">Policy-sensitive areas</a></li><li><a href="#release">Release</a></li><li><a href="#post-release">Post-release</a></li><li><a href="#common-rejection-causes">Common rejection causes</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

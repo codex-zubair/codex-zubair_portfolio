@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Security for AI Products — Zubair Alam</title>
+  <meta name="description" content="Auth, rate limits, webhook signing and the AI-specific abuse cases that break otherwise reasonable APIs." />
+  <meta name="keywords" content="API Security, Webhooks, HMAC, AI Security, AI Security, Cybersecurity, Cybersecurity" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="API Security for AI Products — Zubair Alam" />
+  <meta property="og:description" content="Auth, rate limits, webhook signing and the AI-specific abuse cases that break otherwise reasonable APIs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/blog/api-security-hmac-webhooks.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="API Security for AI Products — Zubair Alam" />
+  <meta name="twitter:description" content="Auth, rate limits, webhook signing and the AI-specific abuse cases that break otherwise reasonable APIs." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#08090a" />
+  <link rel="canonical" href="https://codexzubair.com/blog/api-security-hmac-webhooks.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "API Security for AI Products",
+    "description": "Auth, rate limits, webhook signing and the AI-specific abuse cases that break otherwise reasonable APIs.",
+    "datePublished": "2026-11-12",
+    "dateModified": "2026-11-12",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/blog/api-security-hmac-webhooks.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "API Security, Webhooks, HMAC, AI Security",
+    "articleSection": "Cybersecurity"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="../research/">Research</a>
+      <a href="index.html" class="active">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Writing</a><span>/</span>API Security for AI Products</nav>
+      <div class="article-head">
+        <span class="kicker">Cybersecurity</span>
+        <h1>API Security for AI Products</h1>
+        <p class="article-meta"><span>2026-11-12</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>AI products expose APIs that are expensive, stateful and attractive to abuse. A chat endpoint can burn money, a tool endpoint can touch internal systems, and a webhook can trigger downstream automation. The API layer is where a lot of real security lives.</p>
+<h2 id="authentication-and-authorization">Authentication and authorization</h2>
+<p>Use a standard: OAuth 2.0/OIDC for users, scoped API keys for server-to-server, and short-lived tokens where possible. Check authorization at the object level, not just the route level. A user who can call <code>GET /projects/:id</code> should be checked against that specific project, not just “is logged in.”</p>
+<p>For AI features, keep the model away from authorization decisions. The server decides what the model may retrieve or do; the model only proposes.</p>
+<h2 id="rate-limits-and-cost-controls">Rate limits and cost controls</h2>
+<p>AI endpoints need more than requests-per-minute. Add:</p>
+<ul><li>token and spend budgets per user, session and tenant;</li><li>tool-call limits and step limits for agents;</li><li>concurrency limits;</li><li>quotas for expensive operations;</li><li>anomaly detection for sudden usage spikes.</li></ul>
+<p>A rate limit that ignores token cost is easy to bypass with long prompts.</p>
+<h2 id="input-and-output-handling">Input and output handling</h2>
+<p>Validate input size, type and shape. Reject unexpected fields. For file uploads, check type, size and content, and scan where appropriate. For model output, parse structured responses against a schema; never pass free-form text into a shell, SQL, HTML or a URL fetch.</p>
+<p>SSRF is a real risk when a model can supply a URL. Allowlist domains, block private IP ranges, and fetch through a controlled egress service.</p>
+<h2 id="webhooks">Webhooks</h2>
+<p>If you send webhooks, sign them. HMAC over the raw body with a shared secret, plus a timestamp and a replay window, is a good baseline.</p>
+<ul><li>Include a timestamp and reject old requests.</li><li>Use a unique event ID and make consumers idempotent.</li><li>Sign the raw body before parsing.</li><li>Rotate secrets with overlap.</li><li>Retry with backoff and dead-letter queues.</li></ul>
+<p>If you receive webhooks, verify the signature before doing any work, and do not trust the payload's claimed tenant or user without cross-checking.</p>
+<h2 id="multi-tenant-isolation">Multi-tenant isolation</h2>
+<p>Tenant isolation must be enforced in the data layer. Every query should carry the tenant from the authenticated context, not from the request body or the model. Test with two real tenants and try to access the other one's objects by ID.</p>
+<h2 id="logging-and-privacy">Logging and privacy</h2>
+<p>Log enough to investigate, but redact secrets, tokens and sensitive user data. Keep audit logs for authentication, authorization failures, sensitive tool calls and admin actions. Set retention deliberately.</p>
+<h2 id="ai-specific-abuse-cases">AI-specific abuse cases</h2>
+<ul><li>Prompt injection through API inputs and retrieved content.</li><li>Model-driven SSRF and tool misuse.</li><li>Token-cost exhaustion.</li><li>Account enumeration through error messages.</li><li>Data exfiltration through citations or tool outputs.</li><li>Webhook forgery or replay.</li></ul>
+<h2 id="checklist">Checklist</h2>
+<ul><li>Object-level authorization on every endpoint.</li><li>Scoped tokens and short expiry.</li><li>Token/spend budgets, not only request limits.</li><li>Structured output validation.</li><li>SSRF allowlist and private-IP blocking.</li><li>Signed webhooks with timestamps and replay protection.</li><li>Tenant isolation tested with real accounts.</li><li>Audit logs with redaction and retention.</li></ul>
+          </div>
+          <ul class="article-tags"><li>API Security</li><li>Webhooks</li><li>HMAC</li><li>AI Security</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-in-production-ai-apps.html"><span>Cybersecurity</span><strong>Prompt Injection in Production AI Apps</strong></a><a class="related-card" href="secrets-management-solo-developers.html"><span>Cybersecurity</span><strong>Secrets Management for Solo Developers</strong></a><a class="related-card" href="passkeys-phishing-resistant-auth.html"><span>Cybersecurity</span><strong>Passkeys and Phishing-Resistant Authentication</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#authentication-and-authorization">Authentication and authorization</a></li><li><a href="#rate-limits-and-cost-controls">Rate limits and cost controls</a></li><li><a href="#input-and-output-handling">Input and output handling</a></li><li><a href="#webhooks">Webhooks</a></li><li><a href="#multi-tenant-isolation">Multi-tenant isolation</a></li><li><a href="#logging-and-privacy">Logging and privacy</a></li><li><a href="#ai-specific-abuse-cases">AI-specific abuse cases</a></li><li><a href="#checklist">Checklist</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer &amp; Cybersecurity Specialist · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer &amp; Cybersecurity Specialist · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>
