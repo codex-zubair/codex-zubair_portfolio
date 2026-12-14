@@ -174,7 +174,7 @@ img { max-width: 100%; }
 }
 .feature.reverse .feature-copy { order: 2; }
 .feature.reverse .feature-media { order: 1; }
-.feature-copy .tag {
+.tag {
   display: inline-block; font-size: 0.65rem; font-weight: 600; letter-spacing: .1em;
   text-transform: uppercase; color: var(--accent); background: #fff;
   border: 1px solid var(--card-brd); padding: 4px 10px; border-radius: 999px;
@@ -219,6 +219,16 @@ img { max-width: 100%; }
   font-size: 0.84rem; line-height: 1.85; color: #d2d2d7; white-space: pre;
 }
 .term-dim { color: #6e6e73; } .term-accent { color: #2997ff; } .term-ok { color: #30d158; }
+
+/* Compact research strip inside selected work */
+.research-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  padding: 30px 38px; background: #fff; border: 1px solid var(--card-brd);
+  border-radius: 22px; margin-top: 22px;
+}
+.research-strip h3 { font-size: 1.15rem; letter-spacing: -0.025em; margin: 10px 0 6px; }
+.research-strip p { color: var(--muted); font-size: 0.9rem; max-width: 64ch; line-height: 1.55; }
+.research-strip .btn { flex: none; }
 
 /* ---------- APPS ---------- */
 .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -372,6 +382,7 @@ img { max-width: 100%; }
   .contact { padding-bottom: 64px; }
   .contact-card { padding: 48px 22px; border-radius: 22px; }
   .contact-card p { font-size: 0.98rem; }
+  .research-strip { flex-direction: column; align-items: flex-start; gap: 18px; padding: 26px 22px; }
   .footer-main { grid-template-columns: 1fr; gap: 26px; padding-top: 38px; }
   .footer-bottom { flex-direction: column; }
   .to-top { right: 16px; bottom: 16px; }
