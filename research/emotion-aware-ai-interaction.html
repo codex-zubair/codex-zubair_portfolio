@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotion-Aware AI Interaction — Zubair Alam</title>
+  <meta name="description" content="Research notes on AI systems that interpret and respond to human emotional signals — with privacy, consent, uncertainty and safety constraints." />
+  <meta name="keywords" content="Affective Computing, AI Research, Privacy, Safety, AI Security, Cybersecurity, Research" />
+  <meta name="author" content="Zubair Alam" />
+  <meta property="og:title" content="Emotion-Aware AI Interaction — Zubair Alam" />
+  <meta property="og:description" content="Research notes on AI systems that interpret and respond to human emotional signals — with privacy, consent, uncertainty and safety constraints." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codexzubair.com/research/emotion-aware-ai-interaction.html" />
+  <meta property="og:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta property="og:site_name" content="Zubair Alam" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Emotion-Aware AI Interaction — Zubair Alam" />
+  <meta name="twitter:description" content="Research notes on AI systems that interpret and respond to human emotional signals — with privacy, consent, uncertainty and safety constraints." />
+  <meta name="twitter:image" content="https://codexzubair.com/assets/og-cover.jpg" />
+  <meta name="theme-color" content="#04060f" />
+  <link rel="canonical" href="https://codexzubair.com/research/emotion-aware-ai-interaction.html" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../pages.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Emotion-Aware AI Interaction",
+    "description": "Research notes on AI systems that interpret and respond to human emotional signals \u2014 with privacy, consent, uncertainty and safety constraints.",
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-12",
+    "author": { "@type": "Person", "name": "Zubair Alam", "url": "https://codexzubair.com" },
+    "publisher": { "@type": "Organization", "name": "Ryza Dev", "url": "https://ryzadev.com" },
+    "mainEntityOfPage": "https://codexzubair.com/research/emotion-aware-ai-interaction.html",
+    "image": "https://codexzubair.com/assets/og-cover.jpg",
+    "keywords": "Affective Computing, AI Research, Privacy, Safety",
+    "articleSection": "Research"
+  }
+  </script>
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preloader-mark">ZA</span><span class="preloader-bar"><i></i></span></div>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <div class="aurora" aria-hidden="true"><span class="aurora-a"></span><span class="aurora-b"></span><span class="aurora-c"></span></div>
+  
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="Zubair Alam — home">
+      <span class="brand-mark">ZA</span>
+      <span class="brand-text">Zubair Alam</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#apps">Apps</a>
+      <a href="../index.html#expertise">Security</a>
+      <a href="index.html" class="active">Research</a>
+      <a href="../blog/">Writing</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../index.html#contact">Hire me</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <div class="page-wrap">
+      <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Research</a><span>/</span>Emotion-Aware AI Interaction</nav>
+      <div class="article-head">
+        <span class="kicker">Research</span>
+        <h1>Emotion-Aware AI Interaction</h1>
+        <p class="article-meta"><span>2026-12-12</span><span>·</span><span>4 min read</span><span>·</span><span>By Zubair Alam</span></p>
+      </div>
+      <div class="article-layout">
+        <div class="article-main">
+          <div class="article-body">
+<p>This note collects the design questions I keep returning to while researching AI systems that can interact with people in emotionally aware ways. It is deliberately about constraints and evaluation, not about claiming a finished model.</p>
+<h2 id="why-it-is-hard">Why it is hard</h2>
+<p>Human emotional signals are multimodal, culturally variable and often ambiguous. A voice can be tired rather than angry; a short reply can be focus rather than disengagement. Text-only models miss tone, and vision models miss context. Any single signal is a weak proxy for internal state.</p>
+<p>The honest framing is: the system estimates observable signals and adapts behavior. It does not “know” how someone feels.</p>
+<h2 id="design-questions">Design questions</h2>
+<ul><li><strong>What is the user benefit?</strong> A calmer onboarding flow, better pacing, a clearer question. If the benefit is only engagement, stop.</li><li><strong>What data is necessary?</strong> Text may be enough. Voice and video raise the privacy cost sharply.</li><li><strong>Where is processing done?</strong> On-device is preferable for raw audio, video and transcripts.</li><li><strong>How long is data kept?</strong> Default to ephemeral. Aggregate metrics should not reconstruct individuals.</li><li><strong>Can the user correct the system?</strong> A simple “that's not how I feel” control is both a UX feature and a safety valve.</li><li><strong>When does the system escalate?</strong> High-risk signals should route to a human or appropriate support, not to a persuasive loop.</li></ul>
+<h2 id="risks-to-evaluate">Risks to evaluate</h2>
+<ul><li>Manipulation of vulnerable users.</li><li>Inaccurate inference across accents, languages, disabilities and neurotypes.</li><li>Privacy leakage through stored audio, video or transcripts.</li><li>Emotional dependency and over-attachment.</li><li>Silent profiling and secondary use of emotional data.</li></ul>
+<h2 id="a-cautious-prototype">A cautious prototype</h2>
+<p>A reasonable first prototype is text-only, opt-in, and narrow: the system can adjust tone or ask a clarifying question, but it cannot infer sensitive traits or make decisions about a person's mental health. Keep raw text local where possible, log only aggregate metrics, and publish a clear explanation of what the system does.</p>
+<h2 id="evaluation">Evaluation</h2>
+<p>Measure more than accuracy:</p>
+<ul><li>calibration and uncertainty;</li><li>false positives that cause harm;</li><li>user correction rates;</li><li>trust and perceived empathy;</li><li>privacy comprehension;</li><li>escalation correctness.</li></ul>
+<p>A model that is 80% accurate but confidently wrong on distressed users is worse than a simpler system that asks.</p>
+<h2 id="takeaway">Takeaway</h2>
+<p>Emotion-aware AI is a trust problem before it is a modeling problem. The system should be uncertain, consentful, local-first where possible, and designed to support autonomy rather than capture attention.</p>
+          </div>
+          <ul class="article-tags"><li>Affective Computing</li><li>AI Research</li><li>Privacy</li><li>Safety</li></ul>
+          <div class="article-cta">
+            <h3>Need this built, audited or shipped?</h3>
+            <p>I build and secure AI, mobile and web products. If you're working on something similar, let's talk.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:hello@codexzubair.com">Start a project</a>
+              <a class="btn btn-ghost" href="../index.html#contact">Contact</a>
+              <a class="btn btn-ghost" href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+            </div>
+          </div>
+          <div class="related"><h2>Related notes</h2><div class="related-grid"><a class="related-card" href="prompt-injection-benchmark-notes.html"><span>Research</span><strong>Prompt Injection Benchmark Notes</strong></a><a class="related-card" href="llm-tool-calling-reliability.html"><span>Research</span><strong>LLM Tool-Calling Reliability</strong></a><a class="related-card" href="android-vpn-telemetry-review.html"><span>Research</span><strong>Android VPN Telemetry Review</strong></a></div></div>
+        </div>
+        <aside class="article-toc"><h4>On this page</h4><ul><li><a href="#why-it-is-hard">Why it is hard</a></li><li><a href="#design-questions">Design questions</a></li><li><a href="#risks-to-evaluate">Risks to evaluate</a></li><li><a href="#a-cautious-prototype">A cautious prototype</a></li><li><a href="#evaluation">Evaluation</a></li><li><a href="#takeaway">Takeaway</a></li></ul></aside>
+      </div>
+    </div>
+
+  </main>
+  
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark">ZA</span>
+          <span class="brand-text">Zubair Alam</span>
+        </a>
+        <p>AI Software Engineer focused on cybersecurity · building and securing AI products from Bangladesh to the world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="../index.html#work">Selected work</a>
+        <a href="../index.html#apps">Apps &amp; builds</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#reviews">Reviews</a>
+        <a href="../research/">Research</a>
+        <a href="../blog/">Writing</a>
+        <a href="../index.html#about">About</a>
+        <a href="../bio/">Full bio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <a href="https://github.com/codex-zubair" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/codex-zubair/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://ryzadev.com" target="_blank" rel="noopener">Ryza Dev</a>
+        <a href="https://www.fiverr.com/s/L3dYVZY" target="_blank" rel="noopener">Client reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Zubair Alam. All rights reserved.</p>
+      <p class="built">AI Software Engineer · Cybersecurity · <a href="https://codexzubair.com">codexzubair.com</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Back to top" hidden>↑</button>
+  <script src="../main.js"></script>
+
+</body>
+</html>

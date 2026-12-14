@@ -22,6 +22,12 @@
 .bio-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
 .bio-actions .btn { padding: 9px 16px; font-size: 0.82rem; }
 
+.bio-experience { list-style: none; display: grid; gap: 0; border-left: 1px solid var(--card-brd); margin: 0 0 24px 6px; padding-left: 20px; }
+.bio-experience li { position: relative; padding: 0 0 16px; display: flex; flex-direction: column; gap: 2px; }
+.bio-experience li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.bio-experience strong { font-size: 0.92rem; }
+.bio-experience span { color: var(--muted); font-size: 0.84rem; }
+
 .bio-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px 0 8px; }
 .bio-link {
   display: flex; align-items: center; gap: 14px; padding: 15px 17px;
