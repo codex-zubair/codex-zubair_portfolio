@@ -168,6 +168,7 @@ body.cursor-ready .cursor-ring { opacity: 1; }
 }
 .nav-links a:hover, .nav-links a.active { color: var(--text); }
 .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+button.nav-cta, button.btn { font-family: inherit; border: 0; cursor: pointer; }
 .nav-cta {
   position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 7px;
   font-size: 0.76rem; font-weight: 600; padding: 9px 16px; border-radius: 999px;
