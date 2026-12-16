@@ -24,6 +24,21 @@ robots.txt          # Crawler rules
 CNAME               # codexzubair.com
 ```
 
+## Support chat
+
+The 24/7 business chat is the shared widget built from the ryzadev.com chat
+codebase and served from:
+
+```
+https://ryzadev.com/chat/codex-chat.js
+```
+
+Every page loads it with `data-site="codexzubair"` and
+`data-api="https://ryzadev.com/api/chat"`. The widget injects its own styles in a
+shadow root, so there is no local `chat.js` or `chat.css` to maintain. When the
+widget is rebuilt, bump the `?v=` query in the script tag so browsers fetch the
+new bundle. The API must allow `https://codexzubair.com` in CORS.
+
 ## Adding a blog post
 
 1. Copy an existing post in `blog/`, update the `<title>`, meta description, `og:` tags, canonical URL, and JSON-LD.

@@ -529,7 +529,7 @@ body.cursor-ready .cursor-ring { opacity: 1; }
 
 /* ---------- TO TOP ---------- */
 .to-top {
-  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  position: fixed; right: 22px; bottom: 92px; z-index: 60;
   width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--card-brd); background: rgba(8, 12, 24, .82);
   backdrop-filter: blur(10px); color: var(--text); display: grid; place-items: center;
@@ -626,7 +626,7 @@ body.cursor-ready .cursor-ring { opacity: 1; }
   .contact-card { padding: 52px 22px; border-radius: 20px; }
   .footer-main { grid-template-columns: 1fr; gap: 26px; padding-top: 38px; }
   .footer-bottom { flex-direction: column; }
-  .to-top { right: 14px; bottom: 14px; }
+  .to-top { right: 14px; bottom: 82px; }
 }
 @media (max-width: 420px) {
   .cta { gap: 10px; }
